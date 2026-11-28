@@ -335,21 +335,24 @@
       message.textContent = "Email verified successfully! Welcome to Smokey Adda.";
     });
 </script>
-  <script>
-Both scripts a
-document.getElementById("registrationMethod")
-  .addEventListener("change", function () {
+  
+<script>
+  // Switch between Email and Mobile registration
+  const registrationMethod = document.getElementById("registrationMethod");
+  const emailPanel = document.getElementById("emailPanel");
+  const phonePanel = document.getElementById("phonePanel");
 
-    const method = this.value;
-
-    document.getElementById("emailPanel").style.display =
-      method === "email" ? "block" : "none";
-
-    document.getElementById("phonePanel").style.display =
-      method === "phone" ? "block" : "none";
+  registrationMethod.addEventListener("change", function () {
+    if (this.value === "phone") {
+      emailPanel.style.display = "none";
+      phonePanel.style.display = "block";
+    } else {
+      emailPanel.style.display = "block";
+      phonePanel.style.display = "none";
+    }
 
     document.getElementById("authMessage").textContent = "";
   });
-  </script>
+</script>
 </body>
 </html>
