@@ -335,6 +335,21 @@
       message.textContent = "Email verified successfully! Welcome to Smokey Adda.";
     });
 </script>
-  
+  <script>
+Both scripts a
+document.getElementById("registrationMethod")
+  .addEventListener("change", function () {
+
+    const method = this.value;
+
+    document.getElementById("emailPanel").style.display =
+      method === "email" ? "block" : "none";
+
+    document.getElementById("phonePanel").style.display =
+      method === "phone" ? "block" : "none";
+
+    document.getElementById("authMessage").textContent = "";
+  });
+  </script>
 </body>
 </html>
