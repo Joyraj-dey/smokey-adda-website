@@ -97,14 +97,34 @@
   </section>
 
   <section id="join">
-    <h2>Become Part of Our Family</h2>
-    <form id="registrationForm">
-  <input type="text" id="fullName" placeholder="Full Name" required>
-  <input type="tel" id="phone" placeholder="Mobile Number">
-  <input type="email" id="email" placeholder="Email Address">
-  <button type="submit">Join The BBQ Family</button>
-    </form>
-  </section>
+  <h2>Become Part of Our Family</h2>
+
+  <button class="btn" id="showRegistration">
+    Register Now
+  </button>
+
+  <form id="registrationForm" style="display:none;">
+    <input type="text" id="fullName"
+      placeholder="Full Name" required>
+
+    <input type="tel" id="phone"
+      placeholder="Mobile Number">
+
+    <input type="email" id="email"
+      placeholder="Email Address">
+
+    <button type="submit">
+      Join The BBQ Family
+    </button>
+  </form>
+</section>
+
+<script>
+  document.getElementById("showRegistration").addEventListener("click", function() {
+    document.getElementById("registrationForm").style.display = "block";
+    this.style.display = "none";
+  });
+</script>
 
   <footer>
     <p>© 2026 Smokey Adda</p>
