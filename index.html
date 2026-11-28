@@ -100,6 +100,56 @@
   font-weight: bold;
   cursor: pointer;
       }
+    
+/* Registration method styling */
+#registrationForm {
+  display: none;
+  max-width: 400px;
+  margin: 25px auto;
+  padding: 22px;
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 12px;
+}
+
+#registrationForm input,
+#registrationForm select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #292929;
+  color: white;
+  box-sizing: border-box;
+}
+
+#registrationForm select {
+  cursor: pointer;
+}
+
+#registrationForm label {
+  display: block;
+  text-align: left;
+  margin-top: 12px;
+  color: white;
+}
+
+#emailPanel,
+#phonePanel {
+  margin-top: 15px;
+}
+
+#registrationForm button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+#authMessage {
+  color: #ffb347;
+  font-size: 14px;
+        }
+    
   </style>
 </head>
 <body>
@@ -138,6 +188,7 @@
   </section>
 
   
+
 <section id="join">
   <h2>Become Part of Our Family</h2>
 
@@ -146,29 +197,52 @@
   </button>
 
   <form id="registrationForm" style="display:none;">
+
     <input type="text" id="fullName"
       placeholder="Full Name" required>
 
-    <input type="email" id="email"
-      placeholder="Email Address" required>
+    <label for="registrationMethod">
+      Choose Registration Method
+    </label>
 
-    <button type="button" id="sendOTP">
-      Send 6-Digit OTP
-    </button>
+    <select id="registrationMethod">
+      <option value="email">Email Address</option>
+      <option value="phone">Mobile Number</option>
+    </select>
 
-    <div id="otpSection" style="display:none;">
-      <input type="text" id="otp"
-        placeholder="Enter 6-digit OTP"
-        inputmode="numeric" maxlength="6">
+    <!-- EMAIL REGISTRATION -->
+    <div id="emailPanel">
+      <input type="email" id="email"
+        placeholder="Email Address">
 
-      <button type="button" id="verifyOTP">
-        Verify OTP
+      <button type="button" id="sendOTP">
+        Send 6-Digit OTP
       </button>
+
+      <div id="otpSection" style="display:none;">
+        <input type="text" id="otp"
+          placeholder="Enter 6-digit OTP"
+          inputmode="numeric" maxlength="6">
+
+        <button type="button" id="verifyOTP">
+          Verify OTP
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE REGISTRATION -->
+    <div id="phonePanel" style="display:none;">
+      <input type="tel" id="phone"
+        placeholder="Mobile Number"
+        inputmode="tel">
+
+      <p>SMS verification will be activated after we configure our SMS provider.</p>
     </div>
 
     <p id="authMessage"></p>
   </form>
 </section>
+  
   
 
 <script>
