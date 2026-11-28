@@ -245,11 +245,13 @@
         return;
       }
 
-      const { data, error } = await supabaseClient.auth.verifyOtp({
-        email: email,
-        token: token,
-        type: "email"
-      });
+      const { error } = await supabaseClient.auth.signInWithOtp({
+  email: email,
+  options: {
+    shouldCreateUser: true,
+    emailRedirectTo: "https://joyraj-dey.github.io/smokey-adda-website/"
+  }
+});
 
       if (error) {
         message.textContent = error.message;
