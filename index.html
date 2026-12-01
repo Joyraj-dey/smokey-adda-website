@@ -576,8 +576,12 @@ if (adminError || !admin) {
   );
     }
 
-      message.textContent = "Owner verified! Dashboard setup is next.";
+      message.textContent = "Owner verified!";
 
+document.getElementById("owner-login").style.display = "none";
+document.getElementById("owner-dashboard").style.display = "block";
+
+loadCustomers();
     } catch (error) {
       message.textContent = error.message || "Login failed.";
     } finally {
@@ -625,6 +629,77 @@ document.getElementById("saveOwnerPassword").addEventListener("click", async () 
   document.getElementById("owner-login").style.display = "block";
 
   message.textContent = "Password created successfully! You can now log in.";
+});
+    let allCustomers = [];
+
+async function loadCustomers() {
+  const message = document.getElementById("dashboardMessage");
+  const list = document.getElementById("customerList");
+
+  message.textContent = "Loading customers...";
+
+  const { data, error } = await supabaseClient
+    .from("customers")
+    .select("full_name, phone, email, member_code, points")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  allCustomers = data || [];
+
+  document.getElementById("totalMembers").textContent =
+    allCustomers.length;
+
+  displayCustomers(allCustomers);
+  message.textContent = "Customer data loaded successfully!";
+}
+
+function displayCustomers(customers) {
+  const list = document.getElementById("customerList");
+  list.innerHTML = "";
+
+  if (customers.length === 0) {
+    list.innerHTML =
+      '<tr><td colspan="5">No customers registered yet.</td></tr>';
+    return;
+  }
+
+  customers.forEach(customer => {
+    const row = document.createElement("tr");
+
+    [
+      customer.full_name,
+      customer.phone,
+      customer.email || "Not provided",
+      customer.member_code,
+      customer.points ?? 0
+    ].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value ?? "";
+      row.appendChild(cell);
+    });
+
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("refreshCustomers").addEventListener(
+  "click",
+  loadCustomers
+);
+
+document.getElementById("memberSearch").addEventListener("input", event => {
+  const search = event.target.value.toLowerCase();
+
+  const filtered = allCustomers.filter(customer =>
+    (customer.full_name || "").toLowerCase().includes(search) ||
+    (customer.member_code || "").toLowerCase().includes(search)
+  );
+
+  displayCustomers(filtered);
 });
   </script>
 </body>
