@@ -267,48 +267,82 @@
     );
 
 
-    // SHOW REGISTRATION FORM
 
-    document.getElementById("showRegistration")
-      .addEventListener("click", function () {
+// SHOW REGISTRATION FORM
 
-        document.getElementById("registrationForm")
-          .style.display = "block";
+document.getElementById("showRegistration")
+  .addEventListener("click", function () {
+    document.getElementById("registrationForm").style.display = "block";
+    this.style.display = "none";
+  });
 
-        this.style.display = "none";
 
+// CUSTOMER REGISTRATION
+
+const registrationForm =
+  document.getElementById("registrationForm");
+
+registrationForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const fullName =
+    document.getElementById("fullName").value.trim();
+
+  const phone =
+    document.getElementById("phone").value.trim();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const message =
+    document.getElementById("authMessage");
+
+  if (!fullName || !phone) {
+    message.textContent = "Please enter your name and mobile number.";
+    return;
+  }
+
+  message.textContent = "Registering your membership...";
+
+  const submitButton = registrationForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  submitButton.disabled = true;
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke("register-customer", {
+        body: {
+          fullName: fullName,
+          phone: phone,
+          email: email || null
+        }
       });
 
+    if (error) {
+      throw error;
+    }
 
-    // SWITCH EMAIL AND MOBILE
+    if (!data || !data.success) {
+      throw new Error(data?.error || "Registration failed.");
+    }
 
-    const registrationMethod =
-      document.getElementById("registrationMethod");
+    message.textContent =
+      "Welcome to Smokey Adda! Your Member ID is: " +
+      data.memberCode;
 
-    const emailPanel =
-      document.getElementById("emailPanel");
+    registrationForm.reset();
 
-    const phonePanel =
-      document.getElementById("phonePanel");
-
-    registrationMethod.addEventListener("change", function () {
-
-      if (this.value === "phone") {
-
-        emailPanel.style.display = "none";
-        phonePanel.style.display = "block";
-
-      } else {
-
-        emailPanel.style.display = "block";
-        phonePanel.style.display = "none";
-
-      }
-
-      document.getElementById("authMessage").textContent = "";
-
-    });
-
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      error.message || "Something went wrong. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+    
 
 
 
