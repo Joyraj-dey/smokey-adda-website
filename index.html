@@ -212,76 +212,34 @@
 
     <form id="registrationForm">
 
-      <input
-        type="text"
-        id="fullName"
-        placeholder="Full Name"
-        required
-      >
+  <input
+    type="text"
+    id="fullName"
+    placeholder="Full Name"
+    required
+  >
 
-      <label for="registrationMethod">
-        Choose Registration Method
-      </label>
+  <input
+    type="tel"
+    id="phone"
+    placeholder="Mobile Number"
+    inputmode="numeric"
+    required
+  >
 
-      <select id="registrationMethod">
-        <option value="email">Email Address</option>
-        <option value="phone">Mobile Number</option>
-      </select>
+  <input
+    type="email"
+    id="email"
+    placeholder="Email Address (Optional)"
+  >
 
-      <!-- EMAIL REGISTRATION -->
+  <button type="submit">
+    Join the BBQ Family
+  </button>
 
-      <div id="emailPanel">
-
-        <input
-          type="email"
-          id="email"
-          placeholder="Email Address"
-        >
-
-        <button type="button" id="sendOTP">
-          Send 6-Digit OTP
-        </button>
-
-        <div id="otpSection" style="display:none;">
-
-          <input
-            type="text"
-            id="otp"
-            placeholder="Enter 6-digit OTP"
-            inputmode="numeric"
-            maxlength="6"
-          >
-
-          <button type="button" id="verifyOTP">
-            Verify OTP
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- MOBILE REGISTRATION -->
-
-      <div id="phonePanel" style="display:none;">
-
-        <input
-          type="tel"
-          id="phone"
-          placeholder="Mobile Number"
-          inputmode="tel"
-        >
-
-        <p>
-          SMS verification will be activated after
-          configuring our SMS provider.
-        </p>
-
-      </div>
-
-      <p id="authMessage"></p>
+  <p id="authMessage"></p>
 
     </form>
-
   </section>
 
   <footer>
@@ -352,94 +310,7 @@
     });
 
 
-    // SEND EMAIL OTP
 
-    document.getElementById("sendOTP")
-      .addEventListener("click", async function () {
-
-        const email =
-          document.getElementById("email").value.trim();
-
-        const message =
-          document.getElementById("authMessage");
-
-        if (!email) {
-          message.textContent = "Please enter your email.";
-          return;
-        }
-
-        message.textContent = "Sending email...";
-
-        const { error } =
-          await supabaseClient.auth.signInWithOtp({
-
-            email: email,
-
-            options: {
-              shouldCreateUser: true
-            }
-
-          });
-
-        if (error) {
-          message.textContent = error.message;
-          return;
-        }
-
-        document.getElementById("otpSection")
-          .style.display = "block";
-
-        message.textContent =
-          "Email sent! Check your inbox.";
-
-      });
-
-
-    // VERIFY EMAIL OTP
-
-    document.getElementById("verifyOTP")
-      .addEventListener("click", async function () {
-
-        const email =
-          document.getElementById("email").value.trim();
-
-        const token =
-          document.getElementById("otp").value.trim();
-
-        const message =
-          document.getElementById("authMessage");
-
-        if (!/^\d{6}$/.test(token)) {
-
-          message.textContent =
-            "Please enter a valid 6-digit OTP.";
-
-          return;
-
-        }
-
-        message.textContent = "Verifying...";
-
-        const { error } =
-          await supabaseClient.auth.verifyOtp({
-
-            email: email,
-            token: token,
-            type: "email"
-
-          });
-
-        if (error) {
-
-          message.textContent = error.message;
-          return;
-
-        }
-
-        message.textContent =
-          "Email verified successfully! Welcome to Smokey Adda.";
-
-      });
 
   </script>
 
