@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smokey Adda | Owner Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#111;
+  color:white;
+}
+header{
+  background:#1d1d1d;
+  padding:20px;
+  border-bottom:2px solid #ff6b00;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{margin:0;color:#ff7900}
+button{
+  background:#ff6b00;
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+main{padding:22px;max-width:1200px;margin:auto}
+.welcome{margin-bottom:25px}
+.welcome h1{margin-bottom:5px}
+.welcome p{color:#aaa}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+.card{
+  background:#202020;
+  padding:22px;
+  border:1px solid #383838;
+  border-radius:12px;
+}
+.card p{color:#aaa;margin:0}
+.card h2{font-size:30px;margin:12px 0 0;color:#ff7900}
+.directory{margin-top:30px}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+input{
+  flex:1;
+  min-width:200px;
+  padding:13px;
+  background:#202020;
+  border:1px solid #444;
+  border-radius:7px;
+  color:white;
+}
+.table-wrap{
+  overflow-x:auto;
+  background:#202020;
+  border-radius:10px;
+  border:1px solid #383838;
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+  padding:15px;
+  text-align:left;
+  border-bottom:1px solid #383838;
+}
+th{color:#ff7900;background:#292929}
+td{color:#ddd}
+#message{color:#ff9b4a;margin-top:15px}
+@media(max-width:600px){
+  header{padding:15px}
+  header h2{font-size:19px}
+  main{padding:15px}
+  .welcome h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🔥 SMOKEY ADDA</h2>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<main>
+
+  <div class="welcome">
+    <h1>Owner Dashboard</h1>
+    <p>Welcome to your BBQ Family Club management panel.</p>
+  </div>
+
+  <div class="stats">
+    <div class="card">
+      <p>Total Members</p>
+      <h2 id="totalMembers">0</h2>
+    </div>
+
+    <div class="card">
+      <p>Total Reward Points</p>
+      <h2 id="totalPoints">0</h2>
+    </div>
+  </div>
+
+  <section class="directory">
+    <h2>Customer Directory</h2>
+
+    <div class="toolbar">
+      <input id="searchBox"
+        type="search"
+        placeholder="Search name, mobile or Member ID">
+      <button id="refreshBtn">↻ Refresh</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Member Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Member ID</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody id="customerList">
+          <tr><td colspan="5">Loading members...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p id="message"></p>
+  </section>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://kwidxdtbxoftqvkqaawv.supabase.co";
+
+// Paste your existing Supabase PUBLISHABLE KEY here.
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5NsGx4Qen2KxufGtR3pR2g_gUTpsbfP";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let customers = [];
+
+async function initializeDashboard(){
+  const {data:{session},error:sessionError} =
+    await supabaseClient.auth.getSession();
+
+  if(sessionError || !session){
+    window.location.replace("./index.html");
+    return;
+  }
+
+  const {data:admin,error:adminError} = await supabaseClient
+    .from("admin_users")
+    .select("id")
+    .eq("id",session.user.id)
+    .maybeSingle();
+
+  if(adminError || !admin){
+    await supabaseClient.auth.signOut();
+    window.location.replace("./index.html");
+    return;
+  }
+
+  await loadCustomers();
+}
+
+async function loadCustomers(){
+  const message = document.getElementById("message");
+  const list = document.getElementById("customerList");
+
+  message.textContent = "Loading customers...";
+
+  const {data,error} = await supabaseClient
+    .from("customers")
+    .select("full_name,phone,email,member_code,points,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  customers = data || [];
+
+  document.getElementById("totalMembers").textContent =
+    customers.length;
+
+  document.getElementById("totalPoints").textContent =
+    customers.reduce((sum,c) => sum + (Number(c.points)||0),0);
+
+  displayCustomers(customers);
+  message.textContent = "Customer data updated successfully.";
+}
+
+function displayCustomers(items){
+  const list = document.getElementById("customerList");
+  list.innerHTML = "";
+
+  if(!items.length){
+    list.innerHTML =
+      '<tr><td colspan="5">No members found.</td></tr>';
+    return;
+  }
+
+  items.forEach(c=>{
+    const row = document.createElement("tr");
+
+    [
+      c.full_name,
+      c.phone,
+      c.email || "Not provided",
+      c.member_code,
+      c.points ?? 0
+    ].forEach(value=>{
+      const cell = document.createElement("td");
+      cell.textContent = value ?? "";
+      row.appendChild(cell);
+    });
+
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("searchBox").addEventListener("input",e=>{
+  const q = e.target.value.toLowerCase();
+
+  displayCustomers(customers.filter(c=>
+    [c.full_name,c.phone,c.member_code,c.email]
+      .some(value=>(value||"").toLowerCase().includes(q))
+  ));
+});
+
+document.getElementById("refreshBtn").addEventListener(
+  "click",loadCustomers
+);
+
+document.getElementById("logoutBtn").addEventListener(
+  "click",async()=>{
+    const {error} = await supabaseClient.auth.signOut();
+
+    if(error){
+      document.getElementById("message").textContent=error.message;
+      return;
+    }
+
+    window.location.replace("./index.html");
+  }
+);
+
+initializeDashboard();
+</script>
+
+</body>
+</html>
+  
