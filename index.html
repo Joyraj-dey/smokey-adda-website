@@ -701,6 +701,18 @@ document.getElementById("memberSearch").addEventListener("input", event => {
 
   displayCustomers(filtered);
 });
+    document.getElementById("ownerLogout").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    document.getElementById("dashboardMessage").textContent =
+      error.message;
+    return;
+  }
+
+  document.getElementById("owner-dashboard").style.display = "none";
+  document.getElementById("owner-login").style.display = "block";
+});
   </script>
 </body>
 </html>
