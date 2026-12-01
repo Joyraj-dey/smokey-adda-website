@@ -428,6 +428,83 @@ registrationForm.addEventListener("submit", async function (event) {
     });
   });
   </script>
+<section id="owner-login" style="display:none; padding:25px; text-align:center;">
+  <h2>Owner Login</h2>
+  <p>Sign in to manage your BBQ Family Club.</p>
 
+  <input
+    type="email"
+    id="ownerEmail"
+    placeholder="Owner Email"
+    autocomplete="username"
+  >
+
+  <br><br>
+
+  <input
+    type="password"
+    id="ownerPassword"
+    placeholder="Password"
+    autocomplete="current-password"
+  >
+
+  <br><br>
+
+  <button id="ownerLoginBtn" type="button">Login</button>
+
+  <p id="ownerLoginMessage"></p>
+</section>
+  <script>
+  // Show Owner Login when selected from the menu
+  document.querySelectorAll('a[href="#owner-login"]').forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("owner-login").style.display = "block";
+    });
+  });
+
+  // Owner authentication
+  document.getElementById("ownerLoginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("ownerEmail").value.trim();
+    const password = document.getElementById("ownerPassword").value;
+    const message = document.getElementById("ownerLoginMessage");
+    const button = document.getElementById("ownerLoginBtn");
+
+    if (!email || !password) {
+      message.textContent = "Enter your email and password.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Checking login...";
+
+    try {
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      const { data: admin, error: adminError } = await supabaseClient
+        .from("admin_users")
+        .select("id")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+      if (adminError || !admin) {
+        await supabaseClient.auth.signOut();
+        throw new Error("This account is not authorised as an owner.");
+      }
+
+      message.textContent = "Owner verified! Dashboard setup is next.";
+
+    } catch (error) {
+      message.textContent = error.message || "Login failed.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+  </script>
 </body>
 </html>
