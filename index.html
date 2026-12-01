@@ -518,10 +518,15 @@ registrationForm.addEventListener("submit", async function (event) {
         .eq("id", data.user.id)
         .maybeSingle();
 
-      if (adminError || !admin) {
-        await supabaseClient.auth.signOut();
-        throw new Error("This account is not authorised as an owner.");
-      }
+      console.log("Logged-in UID:", data.user.id);
+console.log("Admin record:", admin);
+console.log("Admin error:", adminError);
+
+if (adminError || !admin) {
+  throw new Error(
+    adminError ? adminError.message : "Admin record not found."
+  );
+    }
 
       message.textContent = "Owner verified! Dashboard setup is next.";
 
