@@ -453,7 +453,9 @@ registrationForm.addEventListener("submit", async function (event) {
   <button id="ownerLoginBtn" type="button">Login</button>
 
   <p id="ownerLoginMessage"></p>
+  
 </section>
+  
   <section id="setup-password" style="display:none; padding:25px; text-align:center;">
   <h2>Create Owner Password</h2>
 
@@ -478,7 +480,53 @@ registrationForm.addEventListener("submit", async function (event) {
   </button>
 
   <p id="passwordMessage"></p>
+    
   </section>
+
+  <!-- OWNER DASHBOARD -->
+<section id="owner-dashboard" style="display:none; padding:20px;">
+
+  <h2>🔥 Owner Dashboard</h2>
+  <p>Welcome to Smokey Adda – BBQ Family Club</p>
+
+  <div class="dashboard-card">
+    <h3>Total Members</h3>
+    <h1 id="totalMembers">0</h1>
+  </div>
+
+  <h3>Customer Directory</h3>
+
+  <input
+    type="text"
+    id="memberSearch"
+    placeholder="Search by name or Member ID"
+  >
+
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Email</th>
+          <th>Member ID</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody id="customerList">
+        <tr>
+          <td colspan="5">Loading customers...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button id="refreshCustomers">Refresh Data</button>
+  <button id="ownerLogout">Logout</button>
+
+  <p id="dashboardMessage"></p>
+
+</section>
   
   <script>
   // Show Owner Login when selected from the menu
