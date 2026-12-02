@@ -287,12 +287,13 @@
   >
 
   <input
-    type="tel"
-    id="phone"
-    placeholder="Mobile Number"
-    inputmode="numeric"
-    required
-  >
+  type="tel"
+  id="phone"
+  placeholder="10-digit Mobile Number"
+  inputmode="numeric"
+  maxlength="13"
+  required
+>
 
   <input
     type="email"
@@ -348,6 +349,29 @@ document.getElementById("showRegistration")
 
 const registrationForm =
   document.getElementById("registrationForm");
+    const phoneInput = document.getElementById("phone");
+
+phoneInput.addEventListener("input", function () {
+  let value = this.value.trim();
+
+  // Allow the user to finish typing the +91 prefix
+  if (value === "+" || value === "+9" || value === "+91") {
+    return;
+  }
+
+  // Remove country code
+  if (value.startsWith("+91")) {
+    value = value.slice(3);
+  }
+
+  // Remove leading zero
+  if (value.startsWith("0")) {
+    value = value.slice(1);
+  }
+
+  // Digits only, maximum 10
+  this.value = value.replace(/\D/g, "").slice(0, 10);
+});
 
 registrationForm.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -363,6 +387,10 @@ registrationForm.addEventListener("submit", async function (event) {
 
   const message =
     document.getElementById("authMessage");
+  if (!/^[0-9]{10}$/.test(phone)) {
+  message.textContent = "Please enter a valid 10-digit mobile number.";
+  return;
+  }
 
   if (!fullName || !phone) {
     message.textContent = "Please enter your name and mobile number.";
