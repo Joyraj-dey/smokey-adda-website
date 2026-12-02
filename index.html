@@ -416,7 +416,16 @@ registrationForm.addEventListener("submit", async function (event) {
       });
 
     if (error) {
-      throw error;
+  let errorMessage = "Registration failed. Please try again.";
+
+  try {
+    const errorData = await error.context.json();
+    errorMessage = errorData.error || errorMessage;
+  } catch (e) {
+    console.error("Could not read error response:", e);
+  }
+
+  throw new Error(errorMessage);
     }
 
     if (!data || !data.success) {
@@ -645,16 +654,8 @@ document.getElementById("saveOwnerPassword").addEventListener("click", async () 
   });
 
   if (error) {
-  let errorMessage = "Registration failed. Please try again.";
-
-  try {
-    const errorData = await error.context.json();
-    errorMessage = errorData.error || errorMessage;
-  } catch (e) {
-    // Keep default error message
-  }
-
-  throw new Error(errorMessage);
+  message.textContent = error.message;
+  return;
   }
 
   await supabaseClient.auth.signOut();
