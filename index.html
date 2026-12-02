@@ -645,8 +645,16 @@ document.getElementById("saveOwnerPassword").addEventListener("click", async () 
   });
 
   if (error) {
-    message.textContent = error.message;
-    return;
+  let errorMessage = "Registration failed. Please try again.";
+
+  try {
+    const errorData = await error.context.json();
+    errorMessage = errorData.error || errorMessage;
+  } catch (e) {
+    // Keep default error message
+  }
+
+  throw new Error(errorMessage);
   }
 
   await supabaseClient.auth.signOut();
