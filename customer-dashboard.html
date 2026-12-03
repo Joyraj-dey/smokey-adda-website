@@ -519,3 +519,516 @@
       gap: 14px;
     }
     
+    @media (min-width: 720px) {
+      .more-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .sub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sub-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .offer-item {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .offer-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .offer-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .offer-text {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.82rem;
+    }
+
+    .history-pts {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 18px 36px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-card-elevated);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+    }
+
+    .close-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .promo-code-box {
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      text-align: center;
+    }
+
+    .promo-code-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-hover);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-title">SMOKEY ADDA</span>
+        <span class="brand-sub">THE BBQ FAMILY CLUB</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" id="editProfileBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Greeting -->
+    <section class="hero">
+      <h1 id="greetingTitle">Welcome to Smokey Adda!</h1>
+      <p>Welcome to your BBQ Family Club. Your rewards and special offers are waiting for you.</p>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions" aria-label="Quick Actions">
+      <button class="qa-btn primary" id="bookTableBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <span>Book a Table</span>
+      </button>
+      <button class="qa-btn" id="exploreMenuBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>Explore Menu</span>
+      </button>
+      <button class="qa-btn" id="claimPointsBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span>Claim Bill Points</span>
+      </button>
+      <button class="qa-btn" id="referFriendBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        <span>Refer a Friend</span>
+      </button>
+    </section>
+
+    <!-- Points & Coupons Summary -->
+    <section class="stats-grid" aria-label="Points and Coupons">
+      <div class="stat-card">
+        <div>
+          <div class="stat-header">
+            <span class="stat-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              MY POINTS
+            </span>
+            <button class="link-btn" id="toggleHowItWorks">How it works</button>
+          </div>
+          <div class="stat-value" id="pointsCount">0</div>
+          <div class="stat-sub">Reward points</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="pointsProgress"></div>
+          </div>
+          <div class="stat-footer-row">
+            <span id="pointsGoalText">0 / 500 pts to Free Smoked Starter</span>
+            <span id="pointsPercent">0%</span>
+          </div>
+          <div class="how-it-works-box" id="howItWorksBox">
+            Earn <strong>10 points</strong> for every <strong>₹100</strong> spent on dine-in or takeaway. Redeem <strong>500 points</strong> for a complimentary starter.
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-header">
+            <span class="stat-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+              MY COUPONS
+            </span>
+          </div>
+          <div class="stat-value" id="couponsCount">0</div>
+          <div class="stat-sub">Available coupons</div>
+        </div>
+
+        <div class="stat-footer-row">
+          <span id="couponStatusText">Your offers will appear here</span>
+          <button class="link-btn" id="openMyCouponsBtn">View coupons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Rewards -->
+    <section class="section-block" id="rewardsSection">
+      <h2 class="section-title">My Rewards</h2>
+      <div class="reward-card">
+        <div class="coupon-banner">
+          <div>
+            <div class="coupon-tag">✦ YOUR BBQ FAMILY BENEFITS</div>
+            <div class="coupon-heading">Your rewards, all in one place</div>
+            <div class="coupon-desc">Tap “My Coupons” above to view your available offers. Valid coupons and redemption QR codes will appear once securely assigned to your member account.</div>
+          </div>
+          <button class="redeem-btn" id="openMyCouponsFromRewards">My Coupons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Club Pass (My Membership) -->
+    <section class="section-block">
+      <h2 class="section-title">My Membership</h2>
+      <div class="club-pass">
+        <div>
+          <div class="pass-top">
+            <span class="brand-title" style="font-size: 1rem;">SMOKEY ADDA PASS</span>
+            <span class="tier-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 7l2 11h12l2-11-8-5Z"/></svg>
+              <span>Smokey Starter</span>
+            </span>
+          </div>
+
+          <div class="pass-meta-grid">
+            <div>
+              <div class="pass-field-label">Member Name</div>
+              <div class="pass-field-value" id="memberNameDisplay">Family Member</div>
+            </div>
+            <div>
+              <div class="pass-field-label">Member ID</div>
+              <div class="pass-field-value">
+                <span id="memberIdDisplay">Pending</span>
+                <button class="copy-btn" id="copyMemberIdBtn" title="Copy Member ID">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="pass-field-label">Member Since</div>
+              <div class="pass-field-value" id="memberSinceDisplay">New Member</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-qr-box" aria-label="Membership QR status">
+          <div id="memberQrPlaceholder" style="width:78px;height:78px;display:grid;place-items:center;text-align:center;font-size:.68rem;font-weight:700;color:#6b5140;line-height:1.25">QR<br>NOT<br>ACTIVE</div>
+          <span class="pass-qr-caption">Membership QR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- More for You -->
+    <section class="section-block">
+      <h2 class="section-title">More for You</h2>
+      <div class="more-grid">
+        <div class="sub-card">
+          <div class="sub-card-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+            <span>Special Offers</span>
+          </div>
+
+          <div class="offer-item">
+            <div class="offer-title">Welcome Feast Voucher</div>
+            <div class="offer-text">Enjoy 15% off your first visit or complimentary smoked wings on orders above ₹799.</div>
+            <button class="link-btn" onclick="openCouponModal()">Redeem Welcome Offer →</button>
+          </div>
+
+          <div class="offer-item">
+            <div class="offer-title">Birthday Pitmaster Treat</div>
+            <div class="offer-text">Add your birthday in Profile to unlock a special dessert or platter surprise during your birthday week.</div>
+            <button class="link-btn" onclick="openProfileModal()">Add Birthday →</button>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Reward History</span>
+          </div>
+
+          <ul class="history-list" id="rewardHistoryList">
+            <li class="history-item">
+              <div>
+                <div style="font-weight: 600;">Joined BBQ Family Club</div>
+                <div style="color: var(--text-muted); font-size: 0.75rem;">1 Welcome Coupon unlocked</div>
+              </div>
+              <span class="history-pts">+1 Coupon</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>GOOD FOOD. GREAT FAMILY.</footer>
+
+  <!-- My Coupons Modal -->
+  <div class="modal-backdrop" id="couponModal" role="dialog" aria-modal="true" aria-labelledby="couponModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title serif-heading" id="couponModalTitle">My Coupons</h3>
+        <button class="close-btn" id="closeCouponModal" aria-label="Close modal">✕</button>
+      </div>
+      <p style="font-size:.84rem;color:var(--text-secondary);margin-bottom:14px">Your personal Smokey Adda offers will be listed here.</p>
+      <div id="couponList" style="display:grid;gap:10px">
+        <div class="offer-item" id="couponEmptyState">
+          <div class="offer-title">No active coupons yet</div>
+          <div class="offer-text">Coupons will appear here when they are assigned to your member account.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupon Detail Modal -->
+  <div class="modal-backdrop" id="couponDetailModal" role="dialog" aria-modal="true" aria-labelledby="couponDetailTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title serif-heading" id="couponDetailTitle">Coupon Details</h3>
+        <button class="close-btn" id="closeCouponDetail" aria-label="Close coupon details">✕</button>
+      </div>
+      <div id="couponDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title serif-heading" id="profileModalTitle">Member Profile</h3>
+        <button class="close-btn" id="closeProfileModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label class="form-label" for="inputName">Member Name</label>
+          <input class="form-input" id="inputName" type="text" value="Joyraj Dey" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputBirthday">Birthday (for your annual treat)</label>
+          <input class="form-input" id="inputBirthday" type="date" />
+        </div>
+        <button class="redeem-btn" style="width: 100%; margin-top: 6px;" type="submit">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Registration handoff: these values are set by the existing register-customer flow.
+    // They are display values only, not proof of customer identity or authorization.
+    const customerName = sessionStorage.getItem('customerName') || 'Family Member';
+    const memberCode = sessionStorage.getItem('memberCode') || 'Pending';
+
+    const state = {
+      name: customerName,
+      memberId: memberCode,
+      memberSince: 'New Member',
+      points: 0,
+      goalPoints: 500,
+      coupons: [],
+      birthday: ''
+    };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function renderDashboard() {
+      document.getElementById('greetingTitle').textContent = `Hello, ${state.name}!`;
+      document.getElementById('memberNameDisplay').textContent = state.name;
+      document.getElementById('memberIdDisplay').textContent = state.memberId;
+      document.getElementById('memberSinceDisplay').textContent = state.memberSince;
+      document.getElementById('pointsCount').textContent = state.points;
+      document.getElementById('couponsCount').textContent = state.coupons.length;
+      const pct = Math.min(100, Math.round((state.points / state.goalPoints) * 100));
+      document.getElementById('pointsProgress').style.width = `${pct}%`;
+      document.getElementById('pointsPercent').textContent = `${pct}%`;
+      document.getElementById('pointsGoalText').textContent = `${state.points} / ${state.goalPoints} pts to Free Smoked Starter`;
+      document.getElementById('couponStatusText').textContent = state.coupons.length ? 'You have active offers' : 'No active offers loaded';
+    }
+
+    // Modal helpers
+    const couponModal = document.getElementById('couponModal');
+    const couponDetailModal = document.getElementById('couponDetailModal');
+    function openMyCoupons() {
+      renderCouponList();
+      couponModal.classList.add('open');
+    }
+    function closeCouponList() { couponModal.classList.remove('open'); }
+    function renderCouponList() {
+      const list = document.getElementById('couponList');
+      list.innerHTML = '';
+      if (!state.coupons.length) {
+        const empty = document.createElement('div');
+        empty.className = 'offer-item';
+        empty.innerHTML = '<div class="offer-title">No active coupons yet</div><div class="offer-text">Your offers will show here after a secure customer coupon connection is enabled.</div>';
+        list.appendChild(empty);
+        return;
+      }
+      state.coupons.forEach((coupon, index) => {
+        const item = document.createEleme
