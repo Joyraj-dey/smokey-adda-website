@@ -7,6 +7,7 @@
 <title>Smokey Adda | Owner Dashboard</title>
 
 <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -232,10 +233,22 @@ td{color:#ddd}
   </p>
 
   <div class="card">
-    <div id="qr-reader"></div>
-    <p id="scannerMessage">
-      Scanner is ready to be configured.
-    </p>
+
+  <button id="startScannerBtn" type="button">
+    📷 Start Camera Scanner
+  </button>
+
+  <button id="stopScannerBtn" type="button"
+          style="display:none">
+    Stop Scanner
+  </button>
+
+  <div id="qr-reader" style="margin-top:20px"></div>
+
+  <p id="scannerMessage">
+    Ready to scan a coupon QR code.
+  </p>
+
   </div>
 </div>
   </section>
@@ -694,7 +707,126 @@ document.getElementById("logoutBtn").addEventListener(
     window.location.replace("./index.html");
   }
 );
+// QR COUPON SCANNER
 
+let couponScanner = null;
+let scannerRunning = false;
+let redeemingCoupon = false;
+
+const startScannerBtn =
+  document.getElementById("startScannerBtn");
+
+const stopScannerBtn =
+  document.getElementById("stopScannerBtn");
+
+const scannerMessage =
+  document.getElementById("scannerMessage");
+
+startScannerBtn.addEventListener("click", async () => {
+
+  if (scannerRunning) return;
+
+  try {
+    scannerMessage.textContent = "Opening camera...";
+
+    const cameras = await Html5Qrcode.getCameras();
+
+    if (!cameras || cameras.length === 0) {
+      scannerMessage.textContent = "No camera found.";
+      return;
+    }
+
+    couponScanner = new Html5Qrcode("qr-reader");
+
+    await couponScanner.start(
+      cameras[0].id,
+      {
+        fps: 10,
+        qrbox: { width: 250, height: 250 }
+      },
+      async (decodedText) => {
+
+        if (redeemingCoupon) return;
+
+        const token = decodedText.trim();
+
+        const uuidPattern =
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+        if (!uuidPattern.test(token)) {
+          scannerMessage.textContent =
+            "Invalid coupon QR code. Please scan a valid coupon.";
+          return;
+        }
+
+        redeemingCoupon = true;
+        scannerMessage.textContent = "Verifying coupon...";
+
+        try {
+          await couponScanner.stop();
+          scannerRunning = false;
+
+          startScannerBtn.style.display = "inline-block";
+          stopScannerBtn.style.display = "none";
+
+          const { data, error } = await supabaseClient.rpc(
+            "redeem_coupon",
+            { p_qr_token: token }
+          );
+
+          if (error) {
+            scannerMessage.textContent =
+              "Verification error: " + error.message;
+          } else if (data && data.success) {
+            scannerMessage.textContent =
+              "✅ " + data.message +
+              " Coupon: " + data.coupon +
+              " Customer: " + data.customer;
+          } else {
+            scannerMessage.textContent =
+              "❌ " + (data?.message || "Coupon verification failed.");
+          }
+
+          await loadCoupons();
+
+        } catch (err) {
+          scannerMessage.textContent =
+            "Error: " + err.message;
+        }
+
+        redeemingCoupon = false;
+      }
+    );
+
+    scannerRunning = true;
+    startScannerBtn.style.display = "none";
+    stopScannerBtn.style.display = "inline-block";
+    scannerMessage.textContent = "Camera is active. Scan a coupon QR code.";
+
+  } catch (err) {
+    scannerMessage.textContent =
+      "Camera error: " + err.message;
+  }
+});
+
+stopScannerBtn.addEventListener("click", async () => {
+
+  if (!couponScanner || !scannerRunning) return;
+
+  try {
+    await couponScanner.stop();
+    scannerRunning = false;
+
+    startScannerBtn.style.display = "inline-block";
+    stopScannerBtn.style.display = "none";
+
+    scannerMessage.textContent = "Scanner stopped.";
+
+  } catch (err) {
+    scannerMessage.textContent =
+      "Could not stop scanner: " + err.message;
+  }
+});
 initializeDashboard();
 </script>
 
