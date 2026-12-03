@@ -1010,11 +1010,22 @@ registrationForm.addEventListener("submit", async function (event) {
       );
     }
 
-    message.textContent =
-      "Welcome to Smokey Adda! Your Member ID is: " +
-      data.memberCode;
+    // Save customer details for the welcome dashboard
+sessionStorage.setItem(
+  "customerName",
+  document.getElementById("fullName").value.trim()
+);
 
-    registrationForm.reset();
+sessionStorage.setItem(
+  "memberCode",
+  data.memberCode
+);
+
+// Clear registration form
+registrationForm.reset();
+
+// Open customer dashboard
+window.location.href = "./customer-dashboard.html";
 
   } catch (error) {
     console.error(error);
