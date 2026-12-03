@@ -506,8 +506,8 @@ footer{
 */
 
 const customer = {
-  name: "Friend",
-  memberId: "Your Member ID",
+  name: sessionStorage.getItem("customerName") || "Friend",
+  memberId: sessionStorage.getItem("memberCode") || "New Member",
   points: 0
 };
 
