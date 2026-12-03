@@ -365,28 +365,23 @@ footer{
       <div class="muted">Reward points</div>
     </div>
 
-    <div class="stat-card">
-      <div class="muted">🎟️ MY COUPONS</div>
+    <div class="stat-card" id="openCoupons" role="button" tabindex="0" style="cursor:pointer">
+  <div class="muted">🎟️ MY COUPONS</div>
       <div class="stat-number" id="couponCount">1</div>
       <div class="muted">Available coupons</div>
     </div>
 
   </div>
 
+  
   <h2 class="section-title">My Rewards</h2>
 
-  <div class="reward-card">
-    <div class="reward-top">
-      <strong>Welcome Offer</strong>
-      <span class="status">● Available</span>
-    </div>
-
-    <div class="discount">50% OFF</div>
-
-    <div class="muted">
-      Your special welcome gift from Smokey Adda.
-    </div>
-  </div>
+<div class="reward-card">
+  <strong>🏆 Your Rewards</strong>
+  <p class="muted">
+    Your reward activity and special benefits will appear here.
+  </p>
+</div>
 
   <h2 class="section-title">My Membership</h2>
 
@@ -409,6 +404,25 @@ footer{
   </div>
 
 </main>
+  <!-- MY COUPONS POPUP -->
+
+<div class="popup hidden" id="myCouponsPopup">
+  <div class="popup-content">
+
+    <h1 class="popup-title">My Coupons 🎟️</h1>
+
+    <p class="popup-text">
+      Your available Smokey Adda coupons.
+    </p>
+
+    <div id="couponList"></div>
+
+    <button class="continue-btn" id="closeCoupons">
+      Back to Dashboard
+    </button>
+
+  </div>
+</div>
 
 <footer>GOOD FOOD. GREAT FAMILY.</footer>
 
@@ -647,6 +661,39 @@ continueBtn.addEventListener("click",()=>{
     .classList.add("hidden");
 
   window.scrollTo(0,0);
+});
+  /* MY COUPONS POPUP */
+
+const openCoupons = document.getElementById("openCoupons");
+const myCouponsPopup = document.getElementById("myCouponsPopup");
+const couponList = document.getElementById("couponList");
+
+function showCoupons() {
+
+  couponList.innerHTML = "";
+
+  const coupon = document.querySelector("#couponWrap .coupon");
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "coupon-wrap";
+
+  wrapper.appendChild(coupon.cloneNode(true));
+  couponList.appendChild(wrapper);
+
+  myCouponsPopup.classList.remove("hidden");
+}
+
+openCoupons.addEventListener("click", showCoupons);
+
+openCoupons.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    showCoupons();
+  }
+});
+
+document.getElementById("closeCoupons").addEventListener("click", function() {
+  myCouponsPopup.classList.add("hidden");
 });
 </script>
 
