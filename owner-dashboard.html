@@ -545,14 +545,26 @@ document.getElementById("showCouponCreator")
       });
     }
 
-    card.append(
-      title,
-      details,
-      description,
-      status,
-      count,
-      customerList
-    );
+    const availableCount = assigned.filter(c => c.status === "available").length;
+const redeemedCount = assigned.filter(c => c.status === "redeemed").length;
+const expiredCount = assigned.filter(c => c.status === "expired").length;
+
+const couponStats = document.createElement("p");
+couponStats.style.color = "#ff9b4a";
+couponStats.innerHTML =
+  "🟢 Available: " + availableCount +
+  " &nbsp; | &nbsp; 🔵 Redeemed: " + redeemedCount +
+  " &nbsp; | &nbsp; 🔴 Expired: " + expiredCount;
+
+card.append(
+  title,
+  details,
+  description,
+  status,
+  count,
+  couponStats,
+  customerList
+);
 
     container.appendChild(card);
   });
