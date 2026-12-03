@@ -449,7 +449,52 @@ document.getElementById("showCouponCreator")
     creator.style.display =
       creator.style.display === "none" ? "block" : "none";
   });
-  
+  async function loadCoupons() {
+  const container = document.getElementById("couponList");
+  container.textContent = "Loading coupons...";
+
+  const { data, error } = await supabaseClient
+    .from("coupons")
+    .select("id,title,description,discount_type,discount_value,expiry_days,is_active,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Could not load coupons: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.textContent = "No coupons created yet.";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  data.forEach(coupon => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.marginTop = "12px";
+
+    const discount = coupon.discount_type === "percentage"
+      ? coupon.discount_value + "% OFF"
+      : "₹" + coupon.discount_value + " OFF";
+
+    const title = document.createElement("h3");
+    title.textContent = coupon.title;
+
+    const details = document.createElement("p");
+    details.style.color = "#aaa";
+    details.textContent =
+      discount + " • Validity: " + coupon.expiry_days + " days";
+
+    const status = document.createElement("p");
+    status.style.color = coupon.is_active ? "#65c985" : "#ff9b4a";
+    status.textContent = coupon.is_active ? "Active" : "Inactive";
+
+    card.append(title, details, status);
+    container.appendChild(card);
+  });
+  }
 
 async function initializeDashboard(){
   const {data:{session},error:sessionError} =
@@ -473,6 +518,7 @@ async function initializeDashboard(){
   }
 
   await loadCustomers();
+  await loadCoupons(); 
 }
 
 async function loadCustomers(){
