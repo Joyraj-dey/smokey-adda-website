@@ -1,702 +1,521 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smokey Adda | Customer Dashboard</title>
-
-<style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:#151515;
-  color:#f5e8d6;
-  font-family:Arial,sans-serif;
-}
-
-button{cursor:pointer;font-family:inherit}
-
-.brand{
-  color:#e77b32;
-  letter-spacing:3px;
-  font-size:13px;
-  font-weight:bold;
-}
-
-header{
-  padding:22px 18px;
-  border-bottom:1px solid #382b21;
-}
-
-.dashboard{
-  max-width:650px;
-  margin:auto;
-  padding:24px 17px;
-}
-
-h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
-
-.welcome{
-  color:#c7b7a5;
-  font-size:14px;
-  line-height:1.6;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:25px 0;
-}
-
-.stat-card{
-  background:#211e1b;
-  border:1px solid #453327;
-  border-radius:13px;
-  padding:18px;
-}
-
-.stat-number{
-  font-size:30px;
-  color:#ef9a54;
-  margin:12px 0 5px;
-}
-
-.muted{
-  color:#a99b8d;
-  font-size:12px;
-}
-
-.section-title{
-  margin:28px 0 14px;
-  font-size:21px;
-}
-
-.reward-card{
-  background:#211e1b;
-  border:1px solid #453327;
-  border-radius:13px;
-  padding:17px;
-  margin-bottom:12px;
-}
-
-.reward-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.status{
-  color:#a7d29b;
-  font-size:11px;
-}
-
-.discount{
-  color:#f0a05b;
-  font-size:27px;
-  margin:14px 0 5px;
-  font-family:Georgia,serif;
-}
-
-.member-card{
-  background:#211e1b;
-  border:1px solid #453327;
-  border-radius:13px;
-  padding:18px;
-  line-height:2;
-  font-size:13px;
-  color:#c8b8a6;
-}
-
-footer{
-  text-align:center;
-  color:#76695e;
-  font-size:10px;
-  letter-spacing:3px;
-  padding:35px 10px;
-}
-
-/* WELCOME POPUP */
-
-.popup{
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:rgba(0,0,0,.94);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:16px;
-  overflow-y:auto;
-}
-
-.popup-content{
-  width:100%;
-  max-width:540px;
-  text-align:center;
-  padding:20px 8px;
-}
-
-.gift{
-  color:#e88943;
-  font-size:29px;
-}
-
-.popup-title{
-  color:#f4dfc7;
-  font-family:Georgia,serif;
-  font-size:clamp(27px,7vw,39px);
-  margin:13px 0;
-}
-
-.popup-text{
-  color:#c6b6a5;
-  font-size:14px;
-  line-height:1.7;
-}
-
-.sketch-hint{
-  color:#e9944c;
-  font-size:13px;
-  margin:22px 0 13px;
-}
-
-/* COMPACT VINTAGE COUPON */
-
-.coupon-wrap{
-  position:relative;
-  width:100%;
-  max-width:470px;
-  margin:auto;
-  aspect-ratio:2.65/1;
-  border-radius:9px;
-  overflow:hidden;
-  box-shadow:0 10px 35px #0009;
-}
-
-.coupon{
-  position:absolute;
-  inset:0;
-  display:flex;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 70% 20%,#dfbd8c 0 9px,transparent 10px),
-    radial-gradient(circle at 85% 70%,#dfbd8c 0 10px,transparent 11px),
-    radial-gradient(circle at 55% 75%,#e5c99e 0 8px,transparent 9px),
-    #f6e3c3;
-  color:#70482a;
-  border:2px solid #d4ad7a;
-}
-
-.coupon-stub{
-  width:31%;
-  flex-shrink:0;
-  background:#a4774e;
-  color:#fff0d4;
-  border-right:3px dotted #f6e3c3;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:5px;
-  text-align:center;
-  position:relative;
-}
-
-.coupon-logo{
-  font-family:Georgia,serif;
-  font-size:clamp(12px,3.5vw,19px);
-  line-height:1.1;
-  font-weight:bold;
-}
-
-.flames{
-  color:#e5a04e;
-  font-size:clamp(12px,3vw,18px);
-  margin:3px;
-}
-
-.coupon-discount{
-  font-family:Georgia,serif;
-  font-size:clamp(22px,6vw,36px);
-  line-height:1;
-  margin:8px 0 3px;
-}
-
-.chicken{
-  font-size:clamp(19px,5vw,29px);
-  margin:3px;
-}
-
-.coupon-code{
-  font-size:7px;
-  letter-spacing:.5px;
-}
-
-.coupon-main{
-  flex:1;
-  min-width:0;
-  padding:8px 7px 5px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-
-.coupon-stamp{
-  border:1.5px solid #956a42;
-  border-radius:50%;
-  padding:6px;
-  font-family:Georgia,serif;
-  font-size:clamp(9px,2.6vw,15px);
-  font-weight:bold;
-  line-height:1.15;
-  transform:rotate(-9deg);
-}
-
-.coupon-main-title{
-  font-family:Georgia,serif;
-  font-size:clamp(15px,4vw,23px);
-  font-weight:bold;
-  margin:5px 0 1px;
-}
-
-.coupon-note{
-  font-family:Georgia,serif;
-  font-style:italic;
-  font-size:clamp(7px,2vw,10px);
-  margin:2px;
-}
-
-.bbq-art{
-  font-size:clamp(20px,5vw,30px);
-  margin:2px;
-}
-
-.qr-placeholder{
-  position:absolute;
-  right:5px;
-  bottom:5px;
-  width:34px;
-  height:34px;
-  background:white;
-  color:#70482a;
-  font:7px Arial,sans-serif;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-.coupon-contact{
-  font-size:clamp(5px,1.5vw,8px);
-  position:absolute;
-  bottom:5px;
-  left:5px;
-}
-
-/* SCRATCH CANVAS COVERS THE ENTIRE COUPON */
-
-#scratchCanvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:3;
-  touch-action:none;
-  cursor:crosshair;
-}
-
-.continue-btn{
-  display:block;
-  width:100%;
-  max-width:300px;
-  margin:22px auto 0;
-  padding:15px;
-  border:0;
-  border-radius:30px;
-  background:#e77b32;
-  color:white;
-  font-weight:bold;
-  font-size:14px;
-}
-
-.continue-btn:disabled{
-  opacity:.4;
-  cursor:not-allowed;
-}
-
-.hidden{display:none!important}
-
-@media(max-width:360px){
-  .popup-content{padding:12px 2px}
-  .coupon-wrap{aspect-ratio:2.35/1}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="brand">SMOKEY ADDA</div>
-  <div class="muted">THE BBQ FAMILY CLUB</div>
-</header>
-
-<!-- CUSTOMER DASHBOARD -->
-
-<main class="dashboard">
-
-  <h1 id="dashboardName">Hello, Friend!</h1>
-
-  <p class="welcome">
-    Welcome to your BBQ Family Club.
-    Your rewards and special offers are waiting for you.
-  </p>
-
-  <div class="stats">
-
-    <div class="stat-card">
-      <div class="muted">⭐ MY POINTS</div>
-      <div class="stat-number" id="points">0</div>
-      <div class="muted">Reward points</div>
-    </div>
-
-    <div class="stat-card" id="openCoupons" role="button" tabindex="0" style="cursor:pointer">
-  <div class="muted">🎟️ MY COUPONS</div>
-      <div class="stat-number" id="couponCount">1</div>
-      <div class="muted">Available coupons</div>
-    </div>
-
-  </div>
-
-  
-  <h2 class="section-title">My Rewards</h2>
-
-<div class="reward-card">
-  <strong>🏆 Your Rewards</strong>
-  <p class="muted">
-    Your reward activity and special benefits will appear here.
-  </p>
-</div>
-
-  <h2 class="section-title">My Membership</h2>
-
-  <div class="member-card">
-    Member Name: <span id="memberName">Friend</span><br>
-    Member ID: <span id="memberId">Loading...</span><br>
-    Member Since: <span id="memberSince">New Member</span>
-  </div>
-
-  <h2 class="section-title">More for You</h2>
-
-  <div class="reward-card">
-    <strong>🎁 Special Offers</strong>
-    <p class="muted">Your personalised offers will appear here.</p>
-  </div>
-
-  <div class="reward-card">
-    <strong>🏆 Reward History</strong>
-    <p class="muted">Your reward activity will appear here.</p>
-  </div>
-
-</main>
-  <!-- MY COUPONS POPUP -->
-
-<div class="popup hidden" id="myCouponsPopup">
-  <div class="popup-content">
-
-    <h1 class="popup-title">My Coupons 🎟️</h1>
-
-    <p class="popup-text">
-      Your available Smokey Adda coupons.
-    </p>
-
-    <div id="couponList"></div>
-
-    <button class="continue-btn" id="closeCoupons">
-      Back to Dashboard
-    </button>
-
-  </div>
-</div>
-
-<footer>GOOD FOOD. GREAT FAMILY.</footer>
-
-<!-- WELCOME POPUP -->
-
-<div class="popup" id="welcomePopup">
-
-  <div class="popup-content">
-
-    <div class="gift">✧ A LITTLE GIFT FOR YOU ✧</div>
-
-    <h1 class="popup-title">
-      Welcome to the Family!
-    </h1>
-
-    <p class="popup-text">
-      We're so happy you're here,
-      <strong id="popupName">Friend</strong>!<br>
-      We've prepared something special for you.
-    </p>
-
-    <div class="sketch-hint" id="sketchHint">
-      ✨ Sketch anywhere on the coupon to reveal your welcome offer ✨
-    </div>
-
-    <div class="coupon-wrap" id="couponWrap">
-
-      <div class="coupon">
-
-        <div class="coupon-stub">
-          <div class="flames">♨</div>
-
-          <div class="coupon-logo">
-            Smokey<br>Adda
-          </div>
-
-          <div class="flames">♨</div>
-
-          <div class="coupon-discount">
-            50%<br>OFF
-          </div>
-
-          <div class="chicken">🍗</div>
-
-          <div class="coupon-code">WELCOME GIFT</div>
-        </div>
-
-        <div class="coupon-main">
-
-          <div class="coupon-stamp">
-            WELCOME<br>OFFER<br>50% OFF
-          </div>
-
-          <div class="coupon-main-title">50% OFF</div>
-
-          <div class="coupon-note">
-            A little treat, just for you!
-          </div>
-
-          <div class="bbq-art">♨ 🍖 ♨</div>
-
-          <div class="coupon-contact">
-            SMOKEY ADDA • GOOD FOOD. GREAT FAMILY.
-          </div>
-
-          <div class="qr-placeholder">
-            QR CODE
-          </div>
-
-        </div>
-
-      </div>
-
-      <canvas id="scratchCanvas"></canvas>
-
-    </div>
-
-    <p class="popup-text">
-      A little smoky love, just for you.
-      Here's to delicious food and wonderful memories. ❤️
-    </p>
-
-    <button class="continue-btn" id="continueBtn" disabled>
-      Reveal your coupon first
-    </button>
-
-  </div>
-</div>
-
-<script>
-/*
-  TEMPORARY PREVIEW DATA.
-  Real customer information and coupon QR
-  will be connected to Supabase later.
-*/
-
-const customer = {
-  name: sessionStorage.getItem("customerName") || "Friend",
-  memberId: sessionStorage.getItem("memberCode") || "New Member",
-  points: 0
-};
-
-document.getElementById("popupName").textContent =
-  customer.name;
-
-document.getElementById("dashboardName").textContent =
-  "Hello, " + customer.name + "!";
-
-document.getElementById("memberName").textContent =
-  customer.name;
-
-document.getElementById("memberId").textContent =
-  customer.memberId;
-
-document.getElementById("points").textContent =
-  customer.points;
-
-
-/* WHOLE COUPON SCRATCH EFFECT */
-
-const canvas = document.getElementById("scratchCanvas");
-const ctx = canvas.getContext("2d");
-
-const continueBtn = document.getElementById("continueBtn");
-const sketchHint = document.getElementById("sketchHint");
-
-let drawing = false;
-let revealed = false;
-
-function setupCanvas(){
-
-  const rect = canvas.getBoundingClientRect();
-  const ratio = window.devicePixelRatio || 1;
-
-  canvas.width = rect.width * ratio;
-  canvas.height = rect.height * ratio;
-
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-
-  ctx.globalCompositeOperation = "source-over";
-
-  ctx.fillStyle = "#a4774e";
-  ctx.fillRect(0,0,rect.width,rect.height);
-
-  ctx.fillStyle = "#fff0d4";
-  ctx.font = "bold 15px Georgia";
-  ctx.textAlign = "center";
-
-  ctx.fillText(
-    "SKETCH TO REVEAL YOUR GIFT",
-    rect.width/2,
-    rect.height/2
-  );
-
-  ctx.globalCompositeOperation = "destination-out";
-}
-
-function scratch(e){
-
-  if(!drawing || revealed) return;
-
-  const rect = canvas.getBoundingClientRect();
-
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-
-  ctx.beginPath();
-  ctx.arc(x,y,20,0,Math.PI*2);
-  ctx.fill();
-
-  checkReveal();
-}
-
-function checkReveal(){
-
-  const pixels = ctx.getImageData(
-    0,0,canvas.width,canvas.height
-  ).data;
-
-  let cleared = 0;
-
-  for(let i=3;i<pixels.length;i+=4){
-    if(pixels[i] < 100) cleared++;
-  }
-
-  const percentage =
-    cleared/(pixels.length/4);
-
-  if(percentage > 0.40){
-    revealed = true;
-
-    canvas.style.display = "none";
-
-    sketchHint.textContent =
-      "🎉 Your welcome offer is revealed!";
-
-    continueBtn.disabled = false;
-    continueBtn.textContent =
-      "Continue to My Dashboard →";
-  }
-}
-
-canvas.addEventListener("pointerdown",e=>{
-
-  if(revealed) return;
-
-  drawing = true;
-  canvas.setPointerCapture(e.pointerId);
-  scratch(e);
-});
-
-canvas.addEventListener("pointermove",scratch);
-
-canvas.addEventListener("pointerup",()=>{
-  drawing = false;
-});
-
-canvas.addEventListener("pointercancel",()=>{
-  drawing = false;
-});
-
-setupCanvas();
-
-window.addEventListener("resize",()=>{
-  if(!revealed) setupCanvas();
-});
-
-
-/* CLOSE POPUP AND OPEN DASHBOARD */
-
-continueBtn.addEventListener("click",()=>{
-
-  if(!revealed) return;
-
-  document.getElementById("welcomePopup")
-    .classList.add("hidden");
-
-  window.scrollTo(0,0);
-});
-  /* MY COUPONS POPUP */
-
-const openCoupons = document.getElementById("openCoupons");
-const myCouponsPopup = document.getElementById("myCouponsPopup");
-const couponList = document.getElementById("couponList");
-
-function showCoupons() {
-
-  couponList.innerHTML = "";
-
-  const coupon = document.querySelector("#couponWrap .coupon");
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "coupon-wrap";
-
-  wrapper.appendChild(coupon.cloneNode(true));
-  couponList.appendChild(wrapper);
-
-  myCouponsPopup.classList.remove("hidden");
-}
-
-openCoupons.addEventListener("click", showCoupons);
-
-openCoupons.addEventListener("keydown", function(e) {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    showCoupons();
-  }
-});
-
-document.getElementById("closeCoupons").addEventListener("click", function() {
-  myCouponsPopup.classList.add("hidden");
-});
-</script>
-
-</body>
-            </html>
-            
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smokey Adda | Customer Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0d0b0a;
+      --bg-card: #171311;
+      --bg-card-elevated: #211a16;
+      --bg-input: #120e0c;
+      --border-subtle: rgba(245, 158, 11, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.36);
+      --text-primary: #f7f2ec;
+      --text-secondary: #b5a99d;
+      --text-muted: #82766b;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-ember: #ea580c;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --success: #34d399;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      background-image: radial-gradient(circle at top right, rgba(234, 88, 12, 0.08), transparent 45%),
+                        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.06), transparent 40%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, .brand-title, .serif-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 11, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-elevated);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-ember);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Hero Greeting */
+    .hero {
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .quick-actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .qa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+
+    .qa-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-elevated);
+    }
+
+    .qa-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-ember));
+      color: #120c07;
+      border: none;
+    }
+
+    .qa-btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Stat Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-wrap {
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-ember));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .stat-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .link-btn:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .how-it-works-box {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .how-it-works-box.open {
+      display: block;
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* Active Coupon / Rewards Card */
+    .reward-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .coupon-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(234, 88, 12, 0.08));
+      border: 1px dashed var(--border-strong);
+    }
+
+    @media (min-width: 680px) {
+      .coupon-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .coupon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .coupon-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .coupon-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .redeem-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #140d07;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .redeem-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Digital Club Pass (My Membership) */
+    .club-pass {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: linear-gradient(135deg, #241913 0%, #16110e 55%, #2b180e 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .club-pass {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px;
+      }
+    }
+
+    .pass-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-hover);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pass-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .pass-field-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .pass-field-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .copy-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .pass-qr-box {
+      background: #fff8f0;
+      color: #140d07;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (min-width: 680px) {
+      .pass-qr-box {
+        align-self: center;
+      }
+    }
+
+    .pass-qr-caption {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* More for You Grid */
+    .more-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    
