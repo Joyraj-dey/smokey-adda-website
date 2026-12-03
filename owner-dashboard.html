@@ -450,10 +450,13 @@ document.getElementById("showCouponCreator")
       creator.style.display === "none" ? "block" : "none";
   });
   async function loadCoupons() {
+  
+async function loadCoupons() {
   const container = document.getElementById("couponList");
   container.textContent = "Loading coupons...";
 
-  const { data, error } = await supabaseClient
+  // Get all coupons
+  const { data: coupons, error } = await supabaseClient
     .from("coupons")
     .select("id,title,description,discount_type,discount_value,expiry_days,is_active,created_at")
     .order("created_at", { ascending: false });
@@ -463,21 +466,38 @@ document.getElementById("showCouponCreator")
     return;
   }
 
-  if (!data || data.length === 0) {
+  if (!coupons || coupons.length === 0) {
     container.textContent = "No coupons created yet.";
+    return;
+  }
+
+  // Get customers assigned to coupons
+  const { data: assignments, error: assignmentError } =
+    await supabaseClient
+      .from("customer_coupons")
+      .select("coupon_id,status,expires_at,customers(full_name,phone,member_code)");
+
+  if (assignmentError) {
+    container.textContent =
+      "Coupons loaded, but customer details could not load: " +
+      assignmentError.message;
     return;
   }
 
   container.innerHTML = "";
 
-  data.forEach(coupon => {
+  coupons.forEach(coupon => {
     const card = document.createElement("div");
     card.className = "card";
-    card.style.marginTop = "12px";
+    card.style.marginTop = "15px";
 
     const discount = coupon.discount_type === "percentage"
       ? coupon.discount_value + "% OFF"
       : "₹" + coupon.discount_value + " OFF";
+
+    const assigned = (assignments || []).filter(
+      item => Number(item.coupon_id) === Number(coupon.id)
+    );
 
     const title = document.createElement("h3");
     title.textContent = coupon.title;
@@ -485,16 +505,61 @@ document.getElementById("showCouponCreator")
     const details = document.createElement("p");
     details.style.color = "#aaa";
     details.textContent =
-      discount + " • Validity: " + coupon.expiry_days + " days";
+      "Coupon ID: " + coupon.id +
+      " • " + discount +
+      " • Validity: " + coupon.expiry_days + " days";
+
+    const description = document.createElement("p");
+    description.style.color = "#ccc";
+    description.textContent = coupon.description || "No description";
 
     const status = document.createElement("p");
     status.style.color = coupon.is_active ? "#65c985" : "#ff9b4a";
     status.textContent = coupon.is_active ? "Active" : "Inactive";
 
-    card.append(title, details, status);
+    const count = document.createElement("h4");
+    count.style.color = "#ff9b4a";
+    count.textContent = "Assigned to " + assigned.length + " customers";
+
+    const customerList = document.createElement("div");
+    customerList.style.marginTop = "10px";
+
+    if (assigned.length === 0) {
+      customerList.textContent = "No customers assigned.";
+      customerList.style.color = "#aaa";
+    } else {
+      assigned.forEach(item => {
+        const customer = document.createElement("p");
+        customer.style.color = "#ddd";
+        customer.style.borderBottom = "1px solid #383838";
+        customer.style.padding = "8px 0";
+
+        const name = item.customers?.full_name || "Unknown customer";
+        const phone = item.customers?.phone || "No mobile";
+        const member = item.customers?.member_code || "No Member ID";
+
+        customer.textContent =
+          "👤 " + name + " • " + phone +
+          " • " + member +
+          " • " + item.status;
+
+        customerList.appendChild(customer);
+      });
+    }
+
+    card.append(
+      title,
+      details,
+      description,
+      status,
+      count,
+      customerList
+    );
+
     container.appendChild(card);
   });
-  }
+}
+    
 
 async function initializeDashboard(){
   const {data:{session},error:sessionError} =
