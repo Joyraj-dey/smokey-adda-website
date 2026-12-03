@@ -289,6 +289,61 @@ const supabaseClient = window.supabase.createClient(
 let customers = [];
   
 let selectedCouponCustomers = [];
+  document.getElementById("publishCoupon")
+  .addEventListener("click", async () => {
+
+    const message = document.getElementById("couponMessage");
+    const button = document.getElementById("publishCoupon");
+
+    const title = document.getElementById("couponTitle").value.trim();
+    const description = document.getElementById("couponDescription").value.trim();
+    const discountType = document.getElementById("discountType").value;
+    const discountValue = Number(document.getElementById("discountValue").value);
+    const audience = document.getElementById("couponAudience").value;
+    const expiryDays = Number(document.getElementById("couponExpiry").value);
+
+    if (!title || !discountValue || discountValue <= 0) {
+      message.textContent = "Please enter a valid title and discount.";
+      return;
+    }
+
+    if (discountType === "percentage" && discountValue > 100) {
+      message.textContent = "Percentage discount cannot exceed 100%.";
+      return;
+    }
+
+    if (!Number.isInteger(expiryDays) || expiryDays < 1 || expiryDays > 365) {
+      message.textContent = "Validity must be between 1 and 365 days.";
+      return;
+    }
+
+    if (audience === "selected" && selectedCouponCustomers.length === 0) {
+      message.textContent = "Please select at least one customer.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Publishing coupon...";
+
+    const { data, error } = await supabaseClient.rpc("publish_coupon", {
+      p_title: title,
+      p_description: description || null,
+      p_discount_type: discountType,
+      p_discount_value: discountValue,
+      p_audience: audience,
+      p_customer_ids: audience === "selected" ? selectedCouponCustomers : [],
+      p_expiry_days: expiryDays
+    });
+
+    button.disabled = false;
+
+    if (error) {
+      message.textContent = "Error: " + error.message;
+      return;
+    }
+
+    message.textContent = "Coupon published successfully! Coupon ID: " + data;
+  });
 
 const couponAudience = document.getElementById("couponAudience");
 const customerSelection = document.getElementById("customerSelection");
