@@ -344,6 +344,7 @@ let selectedCouponCustomers = [];
 
     message.textContent = "Coupon published successfully! Coupon ID: " + data;
   });
+  await loadCoupons();
 
 const couponAudience = document.getElementById("couponAudience");
 const customerSelection = document.getElementById("customerSelection");
