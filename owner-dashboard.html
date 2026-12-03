@@ -739,11 +739,11 @@ startScannerBtn.addEventListener("click", async () => {
     couponScanner = new Html5Qrcode("qr-reader");
 
     await couponScanner.start(
-      cameras[0].id,
-      {
-        fps: 10,
-        qrbox: { width: 250, height: 250 }
-      },
+  { facingMode: "environment" },
+  {
+    fps: 10,
+    qrbox: { width: 250, height: 250 }
+  },
       async (decodedText) => {
 
         if (redeemingCoupon) return;
