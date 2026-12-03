@@ -1031,4 +1031,101 @@
         return;
       }
       state.coupons.forEach((coupon, index) => {
-        const item = document.createEleme
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'offer-item';
+        item.style.cssText = 'text-align:left;width:100%;cursor:pointer;color:inherit';
+        const title = document.createElement('div');
+        title.className = 'offer-title';
+        title.textContent = coupon.title || 'Smokey Adda Coupon';
+        const desc = document.createElement('div');
+        desc.className = 'offer-text';
+        desc.textContent = coupon.description || 'Tap to view coupon details';
+        item.append(title, desc);
+        item.addEventListener('click', () => openCouponDetails(index));
+        list.appendChild(item);
+      });
+    }
+    function openCouponDetails(index) {
+      const coupon = state.coupons[index];
+      if (!coupon) return;
+      const area = document.getElementById('couponDetailContent');
+      area.innerHTML = '';
+      const title = document.createElement('div');
+      title.className = 'coupon-heading';
+      title.textContent = coupon.title || 'Smokey Adda Coupon';
+      const desc = document.createElement('p');
+      desc.className = 'coupon-desc';
+      desc.style.marginTop = '8px';
+      desc.textContent = coupon.description || 'Show this coupon to the staff.';
+      const status = document.createElement('p');
+      status.className = 'offer-text';
+      status.style.marginTop = '12px';
+      status.textContent = coupon.status ? `Status: ${coupon.status}` : 'Check validity with the staff.';
+      area.append(title, desc, status);
+      if (coupon.qr_token) {
+        const qrWrap = document.createElement('div');
+        qrWrap.className = 'promo-code-box';
+        qrWrap.textContent = 'Coupon QR is available for this assigned coupon.';
+        area.appendChild(qrWrap);
+      } else {
+        const note = document.createElement('div');
+        note.className = 'offer-item';
+        note.textContent = 'A secure redemption QR has not been issued for this coupon.';
+        area.appendChild(note);
+      }
+      couponDetailModal.classList.add('open');
+    }
+
+    document.getElementById('toggleHowItWorks').addEventListener('click', () => {
+      document.getElementById('howItWorksBox').classList.toggle('open');
+    });
+    document.getElementById('openMyCouponsBtn').addEventListener('click', openMyCoupons);
+    document.getElementById('openMyCouponsFromRewards').addEventListener('click', openMyCoupons);
+    document.getElementById('closeCouponModal').addEventListener('click', closeCouponList);
+    couponModal.addEventListener('click', e => { if (e.target === couponModal) closeCouponList(); });
+    document.getElementById('closeCouponDetail').addEventListener('click', () => couponDetailModal.classList.remove('open'));
+    couponDetailModal.addEventListener('click', e => { if (e.target === couponDetailModal) couponDetailModal.classList.remove('open'); });
+
+    document.getElementById('copyMemberIdBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(state.memberId); showToast('Member ID copied'); }
+      catch { showToast('Member ID: ' + state.memberId); }
+    });
+
+    // Profile is a local display preference for now; the current backend has no customer profile-update endpoint.
+    const profileModal = document.getElementById('profileModal');
+    function openProfileModal() {
+      document.getElementById('inputName').value = state.name;
+      document.getElementById('inputBirthday').value = state.birthday;
+      profileModal.classList.add('open');
+    }
+    document.getElementById('editProfileBtn').addEventListener('click', openProfileModal);
+    document.getElementById('closeProfileModal').addEventListener('click', () => profileModal.classList.remove('open'));
+    profileModal.addEventListener('click', e => { if (e.target === profileModal) profileModal.classList.remove('open'); });
+    document.getElementById('profileForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.name = document.getElementById('inputName').value.trim() || state.name;
+      state.birthday = document.getElementById('inputBirthday').value;
+      sessionStorage.setItem('customerName', state.name);
+      profileModal.classList.remove('open');
+      renderDashboard();
+      showToast('Name updated for this session. Profile changes are not yet saved online.');
+    });
+
+    // These actions are placeholders until their respective backend modules are built.
+    document.getElementById('bookTableBtn').addEventListener('click', () => showToast('Table booking is not connected yet.'));
+    document.getElementById('exploreMenuBtn').addEventListener('click', () => showToast('Online menu is not connected yet.'));
+    document.getElementById('claimPointsBtn').addEventListener('click', () => showToast('Bill points can be added by the owner through the admin system.'));
+    document.getElementById('referFriendBtn').addEventListener('click', async () => {
+      const invite = `Join Smokey Adda BBQ Family Club! My Member ID is ${state.memberId}.`;
+      try { await navigator.clipboard.writeText(invite); showToast('Invite copied'); }
+      catch { showToast(invite); }
+    });
+    document.getElementById('notifBtn').addEventListener('click', () => openMyCoupons());
+
+    // No customer coupon-listing endpoint or customer-authenticated session exists yet.
+    // Do not query customers/customer_coupons using a public member code or phone number.
+    renderDashboard();
+  </script>
+</body>
+</html>
