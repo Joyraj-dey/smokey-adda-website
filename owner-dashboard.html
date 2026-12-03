@@ -88,6 +88,46 @@ td{color:#ddd}
   main{padding:15px}
   .welcome h1{font-size:24px}
 }
+  
+/* COUPON MANAGEMENT FORM */
+
+#couponCreator label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  color: #ff9b4a;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#couponCreator input,
+#couponCreator select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 5px;
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+#couponCreator input:focus,
+#couponCreator select:focus {
+  outline: none;
+  border-color: #ff7900;
+}
+
+#couponCreator button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+#couponMessage {
+  color: #ff9b4a;
+  font-size: 14px;
+}
+  
 </style>
 </head>
 
@@ -132,12 +172,36 @@ td{color:#ddd}
       <input id="discountValue" type="number"
              min="0.01" step="0.01" placeholder="20">
 
-      <label>Who receives this coupon?</label>
-      <select id="couponAudience">
-        <option value="all">All Customers</option>
-        <option value="selected">Selected Customers</option>
-        <option value="new">New Customers</option>
-      </select>
+<label>Who receives this coupon?</label>
+<select id="couponAudience">
+  <option value="all">All Existing Customers</option>
+  <option value="selected">Choose Customers Myself</option>
+</select>
+
+<div id="customerSelection" style="display:none;margin-top:15px">
+
+  <label>Search Customers</label>
+  <input
+    id="customerCouponSearch"
+    type="search"
+    placeholder="Search name, mobile or Member ID">
+
+  <div style="margin:10px 0">
+    <button type="button" id="selectAllCustomers">
+      Select All Results
+    </button>
+    <button type="button" id="clearCustomerSelection">
+      Clear Selection
+    </button>
+  </div>
+
+  <div id="couponCustomerList"
+       style="max-height:250px;overflow-y:auto">
+  </div>
+
+  <p id="selectedCustomerCount">0 customers selected</p>
+</div>
+      
 
       <label>Validity (Days)</label>
       <input id="couponExpiry" type="number"
@@ -146,7 +210,6 @@ td{color:#ddd}
       <label>Usage</label>
       <select id="couponUsage">
         <option value="once">One-time use</option>
-        <option value="multiple">Multiple uses</option>
       </select>
 
       <button id="publishCoupon" style="margin-top:15px">
@@ -225,6 +288,105 @@ const supabaseClient = window.supabase.createClient(
 
 let customers = [];
   
+let selectedCouponCustomers = [];
+
+const couponAudience = document.getElementById("couponAudience");
+const customerSelection = document.getElementById("customerSelection");
+
+couponAudience.addEventListener("change", () => {
+  customerSelection.style.display =
+    couponAudience.value === "selected" ? "block" : "none";
+
+  selectedCouponCustomers = [];
+  renderCouponCustomers(customers);
+});
+
+function renderCouponCustomers(items) {
+  const container = document.getElementById("couponCustomerList");
+  container.innerHTML = "";
+
+  items.forEach(customer => {
+    const label = document.createElement("label");
+    label.style.display = "block";
+    label.style.padding = "10px";
+    label.style.borderBottom = "1px solid #444";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.style.width = "auto";
+    checkbox.style.minWidth = "auto";
+    checkbox.checked = selectedCouponCustomers.includes(customer.id);
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        if (!selectedCouponCustomers.includes(customer.id)) {
+          selectedCouponCustomers.push(customer.id);
+        }
+      } else {
+        selectedCouponCustomers =
+          selectedCouponCustomers.filter(id => id !== customer.id);
+      }
+
+      updateSelectedCount();
+    });
+
+    label.appendChild(checkbox);
+    label.append(
+      document.createTextNode(
+        " " + customer.full_name + " — " +
+        customer.phone + " (" + customer.member_code + ")"
+      )
+    );
+
+    container.appendChild(label);
+  });
+
+  updateSelectedCount();
+}
+
+function updateSelectedCount() {
+  document.getElementById("selectedCustomerCount").textContent =
+    selectedCouponCustomers.length + " customers selected";
+}
+
+document.getElementById("customerCouponSearch")
+  .addEventListener("input", event => {
+    const q = event.target.value.toLowerCase();
+
+    const filtered = customers.filter(c =>
+      [c.full_name, c.phone, c.member_code, c.email]
+        .some(value => (value || "").toLowerCase().includes(q))
+    );
+
+    renderCouponCustomers(filtered);
+  });
+
+document.getElementById("selectAllCustomers")
+  .addEventListener("click", () => {
+    const q = document.getElementById("customerCouponSearch")
+      .value.toLowerCase();
+
+    const filtered = customers.filter(c =>
+      [c.full_name, c.phone, c.member_code, c.email]
+        .some(value => (value || "").toLowerCase().includes(q))
+    );
+
+    filtered.forEach(c => {
+      if (!selectedCouponCustomers.includes(c.id)) {
+        selectedCouponCustomers.push(c.id);
+      }
+    });
+
+    renderCouponCustomers(filtered);
+  });
+
+document.getElementById("clearCustomerSelection")
+  .addEventListener("click", () => {
+    selectedCouponCustomers = [];
+    renderCouponCustomers(customers);
+  });
+  
+  
 document.getElementById("showCouponCreator")
   .addEventListener("click", () => {
     const creator = document.getElementById("couponCreator");
@@ -266,7 +428,7 @@ async function loadCustomers(){
 
   const {data,error} = await supabaseClient
     .from("customers")
-    .select("full_name,phone,email,member_code,points,created_at")
+    .select("id,full_name,phone,email,member_code,points,created_at")
     .order("created_at",{ascending:false});
 
   if(error){
@@ -275,6 +437,7 @@ async function loadCustomers(){
   }
 
   customers = data || [];
+  renderCouponCustomers(customers);
 
   document.getElementById("totalMembers").textContent =
     customers.length;
