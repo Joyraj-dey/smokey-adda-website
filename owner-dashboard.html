@@ -99,6 +99,69 @@ td{color:#ddd}
 </header>
 
 <main>
+  
+  <section class="directory" id="couponManagement">
+    <h2>🎟️ Coupon Management</h2>
+    <p style="color:#aaa">
+      Create and manage Smokey Adda customer coupons.
+    </p>
+
+    <button id="showCouponCreator">
+      + Create New Coupon
+    </button>
+
+    <div id="couponCreator" class="card"
+         style="display:none;margin-top:20px">
+
+      <h3>Create Coupon</h3>
+
+      <label>Coupon Title</label>
+      <input id="couponTitle" placeholder="Weekend BBQ Special">
+
+      <label>Coupon Description</label>
+      <input id="couponDescription"
+             placeholder="Enjoy a delicious BBQ treat!">
+
+      <label>Discount Type</label>
+      <select id="discountType">
+        <option value="percentage">Percentage OFF</option>
+        <option value="fixed">Fixed Amount OFF (₹)</option>
+      </select>
+
+      <label>Discount Value</label>
+      <input id="discountValue" type="number"
+             min="0.01" step="0.01" placeholder="20">
+
+      <label>Who receives this coupon?</label>
+      <select id="couponAudience">
+        <option value="all">All Customers</option>
+        <option value="selected">Selected Customers</option>
+        <option value="new">New Customers</option>
+      </select>
+
+      <label>Validity (Days)</label>
+      <input id="couponExpiry" type="number"
+             min="1" value="15">
+
+      <label>Usage</label>
+      <select id="couponUsage">
+        <option value="once">One-time use</option>
+        <option value="multiple">Multiple uses</option>
+      </select>
+
+      <button id="publishCoupon" style="margin-top:15px">
+        Publish Coupon
+      </button>
+
+      <p id="couponMessage"></p>
+    </div>
+
+    <h3 style="margin-top:25px">All Coupons</h3>
+    <div id="couponList">
+      Loading coupons...
+    </div>
+  </section>
+  
 
   <div class="welcome">
     <h1>Owner Dashboard</h1>
@@ -161,6 +224,15 @@ const supabaseClient = window.supabase.createClient(
 );
 
 let customers = [];
+  
+document.getElementById("showCouponCreator")
+  .addEventListener("click", () => {
+    const creator = document.getElementById("couponCreator");
+
+    creator.style.display =
+      creator.style.display === "none" ? "block" : "none";
+  });
+  
 
 async function initializeDashboard(){
   const {data:{session},error:sessionError} =
