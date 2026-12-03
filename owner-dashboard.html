@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Smokey Adda | Owner Dashboard</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -223,6 +223,21 @@ td{color:#ddd}
     <div id="couponList">
       Loading coupons...
     </div>
+    <!-- QR COUPON SCANNER -->
+
+<div class="directory" id="couponScanner">
+  <h2>📷 QR Coupon Scanner</h2>
+  <p style="color:#aaa">
+    Scan a customer's coupon to verify its validity.
+  </p>
+
+  <div class="card">
+    <div id="qr-reader"></div>
+    <p id="scannerMessage">
+      Scanner is ready to be configured.
+    </p>
+  </div>
+</div>
   </section>
   
 
