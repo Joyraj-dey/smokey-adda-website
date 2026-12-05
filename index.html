@@ -882,6 +882,44 @@ footer {
   </p>
 </section>
 
+<!-- CUSTOMER LOGIN -->
+<section id="customer-login" style="background:#191919;">
+  <div class="section-tag">WELCOME BACK</div>
+  <h2 class="section-title">Member Login</h2>
+  <p class="section-description">
+    Enter your registered name and mobile number to access your membership.
+  </p>
+
+  <form id="customerLoginForm"
+        style="max-width:430px;margin:25px auto 0;padding:24px;
+        background:#242424;border:1px solid #554033;
+        border-radius:13px;text-align:left;">
+
+    <input type="text" id="loginFullName"
+      placeholder="Registered Full Name"
+      autocomplete="name" required
+      style="display:block;width:100%;padding:14px;margin:13px 0;
+      background:#292929;color:white;border:1px solid #555;
+      border-radius:8px;font-size:16px;">
+
+    <input type="tel" id="loginPhone"
+      placeholder="Registered Mobile Number"
+      inputmode="numeric" autocomplete="tel"
+      required
+      style="display:block;width:100%;padding:14px;margin:13px 0;
+      background:#292929;color:white;border:1px solid #555;
+      border-radius:8px;font-size:16px;">
+
+    <button class="btn" type="submit" style="width:100%;">
+      MEMBER LOGIN
+    </button>
+
+    <p id="customerLoginMessage"
+       style="color:#ffb347;font-size:14px;"
+       aria-live="polite"></p>
+  </form>
+</section>
+  
 <!-- REGISTRATION -->
 
 <section id="join">
