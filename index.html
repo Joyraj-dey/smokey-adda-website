@@ -1159,6 +1159,7 @@ function openScratchWelcome(coupon) {
   const coverWrap = document.getElementById("scratchCoverWrap");
 
   document.getElementById("scratchCustomerName").textContent = coupon.name;
+  document.getElementById("scratchVoucherName").textContent = coupon.name;
   document.getElementById("scratchCouponTitle").textContent = coupon.title;
   document.getElementById("scratchDiscount").textContent =
     (Number(coupon.discount) || 50) + "% OFF";
@@ -1398,9 +1399,15 @@ document.getElementById("saveOwnerPassword")
       </div>
 
       <div id="scratchReveal">
-        <p style="color:#ffcf9b;font-weight:bold;margin:0 0 10px;">YOUR UNIQUE COUPON QR</p>
-        <div id="scratchQr"></div>
-        <p class="scratch-help">Show this QR to the Smokey Adda team when redeeming your coupon.</p>
+  <div class="scratch-voucher-note">
+    Welcome to Smokey Adda, <span id="scratchVoucherName">Member</span>!
+    Happy BBQ!
+  </div>
+  <p style="color:#ffcf9b;font-weight:bold;">YOUR UNIQUE COUPON QR</p>
+  <div id="scratchQr"></div>
+  <p class="scratch-help">
+    Show this QR to the Smokey Adda team when redeeming.
+  </p>
       </div>
     </div>
 
