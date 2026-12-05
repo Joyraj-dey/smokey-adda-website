@@ -720,15 +720,17 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    .wallet-voucher{display:grid;grid-template-columns:31% 69%;overflow:hidden;border:1px solid #c89a62;border-radius:10px;background:#f6dfb9;color:#57351f;margin:12px 0;min-height:125px;box-shadow:0 5px 16px #0003;text-align:left;width:100%;cursor:pointer}
-    .wallet-voucher-stub{background:linear-gradient(145deg,#784019,#4d260f);color:#ffebc9;padding:12px 8px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;border-right:2px dashed #e8cda6}
-    .wallet-voucher-stub strong{font:700 17px Georgia,serif}.wallet-voucher-stub b{font:700 27px Georgia,serif;line-height:1}
-    .wallet-voucher-main{padding:12px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:linear-gradient(120deg,#fff0d2,#f1d2a0)}
-    .wallet-voucher-main strong{font:700 18px Georgia,serif}.wallet-voucher-main span{font:italic 15px cursive}.wallet-voucher-status{font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#74451f}
-    .wallet-qr{background:#fff;padding:9px;display:flex;justify-content:center;margin:12px auto;border-radius:7px;width:max-content;min-width:166px;min-height:166px;align-items:center;border:1px solid #d4b17e}
-    .wallet-qr img,.wallet-qr canvas{max-width:148px;max-height:148px}
-    @media(max-width:420px){.wallet-voucher-stub strong{font-size:14px}.wallet-voucher-stub b{font-size:22px}.wallet-voucher-main{padding:9px}.wallet-voucher-main strong{font-size:16px}}
+.wallet-voucher{display:grid;grid-template-columns:34% 66%;position:relative;overflow:hidden;border:1px solid #c89a62;border-radius:10px;background:#f6dfb9;color:#57351f;margin:10px 0;min-height:118px;box-shadow:0 4px 12px #0003;text-align:left;width:100%;cursor:pointer;padding:0}
+.wallet-voucher-stub{background:linear-gradient(145deg,#784019,#4d260f);color:#ffebc9;padding:9px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-around;border-right:2px dashed #e8cda6;min-width:0}
+.wallet-voucher-stub strong{font:700 13px Georgia,serif;line-height:1.1}
+.wallet-voucher-stub b{font:700 25px Georgia,serif;line-height:1}
+.wallet-voucher-main{position:relative;min-width:0;padding:12px 62px 9px 10px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:linear-gradient(120deg,#fff0d2,#f1d2a0)}
+.wallet-voucher-main strong{font:700 16px Georgia,serif;line-height:1.1}
+.wallet-voucher-main span{font:italic 12px Georgia,serif}
+.wallet-voucher-status{font:700 9px Arial,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:#74451f}
+.wallet-voucher-contact{font:700 9px Arial,sans-serif;color:#74451f;margin-top:2px}
+.wallet-voucher-qr{position:absolute;right:7px;top:7px;width:48px;height:48px;box-sizing:border-box;padding:2px;background:#fff;border:1px solid #c89a62;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wallet-voucher-qr img,.wallet-voucher-qr canvas{width:42px!important;height:42px!important;max-width:42px;max-height:42px}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
