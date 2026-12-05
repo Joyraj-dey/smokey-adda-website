@@ -1335,11 +1335,14 @@ customerLoginForm.addEventListener("submit", async function(event) {
       throw new Error(data?.error || "Name or mobile number is incorrect.");
     }
 
-    message.textContent =
-      "Welcome back, " + data.customerName +
-      "! Your membership is verified. Member ID: " +
-      (data.memberCode || "Not available");
+    sessionStorage.setItem("customerName", data.customerName);
+sessionStorage.setItem("memberCode", data.memberCode || "Pending");
 
+sessionStorage.removeItem("welcomeCouponToken");
+sessionStorage.removeItem("welcomeCouponTitle");
+sessionStorage.removeItem("welcomeCouponDiscount");
+
+window.location.href = "./customer-dashboard.html";
   } catch (error) {
     message.textContent = error.message;
   } finally {
