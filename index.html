@@ -903,12 +903,15 @@ footer {
       border-radius:8px;font-size:16px;">
 
     <input type="tel" id="loginPhone"
-      placeholder="Registered Mobile Number"
-      inputmode="numeric" autocomplete="tel"
-      required
+  placeholder="Registered Mobile Number"
+  inputmode="numeric"
+  maxlength="10"
+  pattern="[0-9]{10}"
+  autocomplete="tel"
       style="display:block;width:100%;padding:14px;margin:13px 0;
       background:#292929;color:white;border:1px solid #555;
-      border-radius:8px;font-size:16px;">
+      border-radius:8px;font-size:16px;"
+    required>
 
     <button class="btn" type="submit" style="width:100%;">
       MEMBER LOGIN
@@ -1301,22 +1304,14 @@ customerLoginForm.addEventListener("submit", async function(event) {
   const fullName =
     document.getElementById("loginFullName").value.trim();
 
-  let phone =
-    document.getElementById("loginPhone").value.replace(/\D/g, "");
-
+  const phone =
+  document.getElementById("loginPhone").value.trim();
+  
   const message =
     document.getElementById("customerLoginMessage");
 
   const button =
     customerLoginForm.querySelector('button[type="submit"]');
-
-  if (phone.startsWith("91") && phone.length === 12) {
-    phone = phone.slice(2);
-  }
-
-  if (phone.startsWith("0") && phone.length === 11) {
-    phone = phone.slice(1);
-  }
 
   if (!fullName || !/^[0-9]{10}$/.test(phone)) {
     message.textContent = "Enter your registered name and 10-digit mobile number.";
