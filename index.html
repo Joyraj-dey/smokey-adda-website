@@ -504,31 +504,73 @@ footer {
 }
 .scratch-welcome-name { color: #fff; font-size: 16px; margin: 6px 0 16px; }
 .scratch-ticket {
+  display: grid;
+  grid-template-columns: 34% 66%;
   position: relative;
   overflow: hidden;
-  border: 1px solid #bd8b51;
-  border-radius: 13px;
-  padding: 18px 12px;
-  background: radial-gradient(circle at top,#51351f,#241a14 75%);
+  border: 1px solid #c89a62;
+  border-radius: 10px;
+  background: #f6dfb9;
+  color: #57351f;
+  padding: 0;
+  text-align: left;
 }
-.scratch-ticket-title {
-  color: #ffd39b;
-  font-family: Georgia,serif;
-  font-size: 24px;
-  font-weight: bold;
-  margin: 4px 0;
+
+.scratch-ticket-stub {
+  background: linear-gradient(145deg,#784019,#4d260f);
+  color: #ffebc9;
+  padding: 10px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+  border-right: 2px dashed #e8cda6;
 }
-.scratch-discount { color: #ff9a42; font-size: 38px; font-weight: 800; line-height: 1.2; }
-.scratch-ticket small { color: #e4c9aa; }
-.scratch-cover-wrap {
+
+.scratch-ticket-stub strong {
+  font: 700 13px Georgia,serif;
+}
+
+.scratch-ticket-stub small {
+  font-size: 8px;
+}
+
+.scratch-discount {
+  color: #ffcf91;
+  font: 800 25px Georgia,serif;
+  line-height: 1;
+  text-align: center;
+}
+
+.scratch-ticket-main {
   position: relative;
+  min-width: 0;
+  padding: 12px 62px 10px 10px;
+  background: linear-gradient(120deg,#fff0d2,#f1d2a0);
+}
+
+.scratch-ticket-title {
+  color: #57351f;
+  font: 700 16px Georgia,serif;
+  margin: 3px 0 6px;
+}
+
+.scratch-voucher-note {
+  color: #74451f;
+  font: italic 12px Georgia,serif;
+  margin-bottom: 8px;
+}
+
+.scratch-cover-wrap {
   width: 100%;
-  height: 128px;
-  margin-top: 15px;
-  border-radius: 9px;
+  height: 85px;
+  margin-top: 8px;
+  border-radius: 6px;
   overflow: hidden;
   background: #b9b2a7;
 }
+
 #scratchCanvas {
   display: block;
   width: 100%;
@@ -536,25 +578,57 @@ footer {
   touch-action: none;
   cursor: crosshair;
 }
+
 #scratchReveal {
   display: none;
-  padding: 14px 8px 8px;
+  position: relative;
+  min-height: 55px;
+  padding: 8px 0;
+  text-align: left;
 }
-#scratchReveal.show { display: block; }
+
+#scratchReveal.show {
+  display: block;
+}
+
 #scratchQr {
-  display: inline-flex;
-  background: #fff;
-  padding: 9px;
-  border-radius: 8px;
-  min-width: 150px;
-  min-height: 150px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  display: flex;
   align-items: center;
   justify-content: center;
+  background: #fff;
+  border: 1px solid #c89a62;
+  border-radius: 4px;
 }
-#scratchQr img, #scratchQr canvas { max-width: 150px; max-height: 150px; }
-.scratch-help { color: #d4c1ae; font-size: 12px; margin: 10px 0 0; }
-#scratchContinue { width: 100%; margin-top: 17px; display: none; }
-#scratchContinue.show { display: inline-block; }
+
+#scratchQr img,
+#scratchQr canvas {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+.scratch-help {
+  color: #74451f;
+  font-size: 10px;
+  margin: 8px 0 0;
+}
+
+#scratchContinue {
+  width: 100%;
+  margin-top: 17px;
+  display: none;
+}
+
+#scratchContinue.show {
+  display: inline-block;
+}
 @media(max-width:380px) {
   .scratch-modal { padding: 19px 13px; }
   .scratch-modal h2 { font-size: 25px; }
@@ -1162,7 +1236,7 @@ function openScratchWelcome(coupon) {
   document.getElementById("scratchVoucherName").textContent = coupon.name;
   document.getElementById("scratchCouponTitle").textContent = coupon.title;
   document.getElementById("scratchDiscount").textContent =
-    (Number(coupon.discount) || 50) + "% OFF";
+  `${Number(coupon.discount)||50}%`;
 
   // Reset and draw a scratchable metallic cover.
   ctx.globalCompositeOperation = "source-over";
@@ -1188,8 +1262,8 @@ function openScratchWelcome(coupon) {
 
   new QRCode(qrBox, {
     text: coupon.qrToken,
-    width: 150,
-    height: 150,
+    width: 42,
+    height: 42,
     correctLevel: QRCode.CorrectLevel.M
   });
 
@@ -1390,25 +1464,38 @@ document.getElementById("saveOwnerPassword")
     <p class="scratch-welcome-name">Welcome, <strong id="scratchCustomerName">Member</strong>!</p>
 
     <div class="scratch-ticket">
-      <div class="scratch-ticket-title" id="scratchCouponTitle">WELCOME OFFER</div>
-      <div class="scratch-discount" id="scratchDiscount">50% OFF</div>
-      <small>Your first Smokey Adda family surprise</small>
 
-      <div class="scratch-cover-wrap" id="scratchCoverWrap">
-        <canvas id="scratchCanvas" width="640" height="256" aria-label="Scratch this area to reveal your coupon"></canvas>
-      </div>
-
-      <div id="scratchReveal">
-  <div class="scratch-voucher-note">
-    Welcome to Smokey Adda, <span id="scratchVoucherName">Member</span>!
-    Happy BBQ!
+  <div class="scratch-ticket-stub">
+    <strong>♨ Smokey Adda</strong>
+    <div class="scratch-discount" id="scratchDiscount">50%</div>
+    <small>OFF</small>
+    <small>BBQ FAMILY CLUB</small>
   </div>
-  <p style="color:#ffcf9b;font-weight:bold;">YOUR UNIQUE COUPON QR</p>
-  <div id="scratchQr"></div>
-  <p class="scratch-help">
-    Show this QR to the Smokey Adda team when redeeming.
-  </p>
-      </div>
+
+  <div class="scratch-ticket-main">
+    <div class="scratch-ticket-title" id="scratchCouponTitle">
+      WELCOME OFFER
+    </div>
+
+    <div class="scratch-voucher-note">
+      Welcome, <span id="scratchVoucherName">Member</span>!
+    </div>
+
+    <div class="scratch-cover-wrap" id="scratchCoverWrap">
+      <canvas id="scratchCanvas" width="640" height="256"
+        aria-label="Scratch this area to reveal your coupon"></canvas>
+    </div>
+
+    <div id="scratchReveal">
+      <strong style="font-size:10px;">YOUR UNIQUE COUPON QR</strong>
+      <div id="scratchQr"></div>
+      <p class="scratch-help">
+        Show this QR to the Smokey Adda team.
+      </p>
+      <p class="scratch-help">Contact: 9395332708</p>
+    </div>
+  </div>
+
     </div>
 
     <p class="scratch-help" id="scratchInstruction">Scratch the silver area above to reveal your personal coupon QR code.</p>
