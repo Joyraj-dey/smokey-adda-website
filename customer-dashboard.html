@@ -1043,9 +1043,30 @@
         const note = document.createElement('span'); note.textContent = `Welcome, ${state.name}!`;
         const desc = document.createElement('small'); desc.textContent = coupon.description || 'Your personal BBQ family offer';
         const status = document.createElement('div'); status.className = 'wallet-voucher-status'; status.textContent = coupon.status || 'Available';
-        main.append(title, note, desc, status);
-        item.append(stub, main);
-        item.addEventListener('click', () => openCouponDetails(index));
+        main.append(title, note, desc);
+
+const qrLabel = document.createElement('small');
+qrLabel.textContent = 'YOUR UNIQUE COUPON QR';
+main.appendChild(qrLabel);
+
+const qrWrap = document.createElement('div');
+qrWrap.className = 'wallet-qr';
+main.appendChild(qrWrap);
+
+if (coupon.qr_token && typeof QRCode !== 'undefined') {
+  new QRCode(qrWrap, {
+    text: coupon.qr_token,
+    width: 110,
+    height: 110,
+    correctLevel: QRCode.CorrectLevel.M
+  });
+} else {
+  qrWrap.textContent = 'Unique QR unavailable';
+}
+
+main.appendChild(status);
+item.append(stub, main);
+item.addEventListener('click', () => openCouponDetails(index));
         list.appendChild(item);
       });
     }
