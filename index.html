@@ -633,7 +633,39 @@ footer {
   .scratch-modal { padding: 19px 13px; }
   .scratch-modal h2 { font-size: 25px; }
 }
+.member-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
 
+.member-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 17px;
+  min-height: 40px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-decoration: none;
+}
+
+.join-family-btn {
+  background: #e76b24;
+  color: #fff;
+  border: 1px solid #e76b24;
+}
+
+.member-login-btn {
+  background: transparent;
+  color: #f6dfb9;
+  border: 1px solid #d99a60;
+  }
 </style>
 </head>
 
@@ -675,11 +707,10 @@ footer {
     enjoy memorable food experiences and discover exciting
     member rewards.
   </p>
-
-  <div>
-    <a href="#join" class="btn">Join Our Family</a>
-    <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
-  </div>
+<div class="member-actions">
+  <a href="#join" class="join-family-btn">JOIN FAMILY</a>
+  <a href="#customer-login" class="member-login-btn">MEMBER LOGIN</a>
+</div>
 </div>
 
 <!-- BENEFITS -->
