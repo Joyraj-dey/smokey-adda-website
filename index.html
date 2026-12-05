@@ -1290,6 +1290,68 @@ registrationForm.addEventListener("submit", async function (event) {
   }
 });
 
+// CUSTOMER MEMBER LOGIN
+
+const customerLoginForm =
+  document.getElementById("customerLoginForm");
+
+customerLoginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const fullName =
+    document.getElementById("loginFullName").value.trim();
+
+  let phone =
+    document.getElementById("loginPhone").value.replace(/\D/g, "");
+
+  const message =
+    document.getElementById("customerLoginMessage");
+
+  const button =
+    customerLoginForm.querySelector('button[type="submit"]');
+
+  if (phone.startsWith("91") && phone.length === 12) {
+    phone = phone.slice(2);
+  }
+
+  if (phone.startsWith("0") && phone.length === 11) {
+    phone = phone.slice(1);
+  }
+
+  if (!fullName || !/^[0-9]{10}$/.test(phone)) {
+    message.textContent = "Enter your registered name and 10-digit mobile number.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Checking your membership...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke("customer-login", {
+        body: { fullName, phone }
+      });
+
+    if (error) {
+      throw new Error("Login could not be completed. Please try again.");
+    }
+
+    if (!data || !data.success) {
+      throw new Error(data?.error || "Name or mobile number is incorrect.");
+    }
+
+    message.textContent =
+      "Welcome back, " + data.customerName +
+      "! Your membership is verified. Member ID: " +
+      (data.memberCode || "Not available");
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+  
 
 // SCRATCH-CARD WELCOME EXPERIENCE
 function openScratchWelcome(coupon) {
