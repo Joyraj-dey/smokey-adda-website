@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smokey Adda | Owner Dashboard</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#111;
+  color:white;
+}
+header{
+  background:#1d1d1d;
+  padding:20px;
+  border-bottom:2px solid #ff6b00;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{margin:0;color:#ff7900}
+button{
+  background:#ff6b00;
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+main{padding:22px;max-width:1200px;margin:auto}
+.welcome{margin-bottom:25px}
+.welcome h1{margin-bottom:5px}
+.welcome p{color:#aaa}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+.card{
+  background:#202020;
+  padding:22px;
+  border:1px solid #383838;
+  border-radius:12px;
+}
+.card p{color:#aaa;margin:0}
+.card h2{font-size:30px;margin:12px 0 0;color:#ff7900}
+.directory{margin-top:30px}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+input{
+  flex:1;
+  min-width:200px;
+  padding:13px;
+  background:#202020;
+  border:1px solid #444;
+  border-radius:7px;
+  color:white;
+}
+.table-wrap{
+  overflow-x:auto;
+  background:#202020;
+  border-radius:10px;
+  border:1px solid #383838;
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+  padding:15px;
+  text-align:left;
+  border-bottom:1px solid #383838;
+}
+th{color:#ff7900;background:#292929}
+td{color:#ddd}
+#message{color:#ff9b4a;margin-top:15px}
+@media(max-width:600px){
+  header{padding:15px}
+  header h2{font-size:19px}
+  main{padding:15px}
+  .welcome h1{font-size:24px}
+}
+  
+/* COUPON MANAGEMENT FORM */
+
+#couponCreator label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  color: #ff9b4a;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#couponCreator input,
+#couponCreator select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 5px;
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+#couponCreator input:focus,
+#couponCreator select:focus {
+  outline: none;
+  border-color: #ff7900;
+}
+
+#couponCreator button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+#couponMessage {
+  color: #ff9b4a;
+  font-size: 14px;
+}
+  
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0908' stroke='%23d9a441' stroke-width='3'/%3E%3Cpath d='M32 8c4 8 13 12 13 25 0 9-6 16-13 16s-13-7-13-16c0-6 4-9 6-14 1 4 3 6 5 6-1-6 0-12 2-17z' fill='%23d9a441'/%3E%3C/svg%3E">
+<style id="design-upgrade">/* DESIGN UPGRADE (CSS only) */
+:root,html[data-theme="gold"]{--a1:#f6d98f;--a2:#d9a441;--a3:#a8680f;--bg:#0b0908;--card:#15110e;--card2:#1e1813;--text:#f6efe4;--muted:#b8ab9c;--btn:#1a1007;--glow:217,164,65}
+html[data-theme="ember"]{--a1:#ffb877;--a2:#f97316;--a3:#c2290f;--bg:#0c0807;--card:#171009;--card2:#211510;--btn:#fff;--glow:249,115,22}
+html[data-theme="emerald"]{--a1:#a7f0cf;--a2:#34c98f;--a3:#0b7a66;--bg:#070b0a;--card:#0f1613;--card2:#14201b;--btn:#05140e;--glow:52,201,143}
+html[data-theme="royal"]{--a1:#dccdff;--a2:#a98bfa;--a3:#5b21b6;--bg:#09080f;--card:#13111c;--card2:#1b1829;--btn:#12082b;--glow:169,139,250}
+:root{--orange:var(--a2);--ember:var(--a3);--line:rgba(var(--glow),.2);--line2:rgba(var(--glow),.45);--r:18px;--shadow:0 14px 34px rgba(0,0,0,.5);--grad:linear-gradient(135deg,var(--a1) 0%,var(--a2) 48%,var(--a3) 100%);
+--bg-primary:var(--bg);--bg-card:var(--card);--bg-card-elevated:var(--card2);--accent:var(--a2);--accent-hover:var(--a1);--accent-ember:var(--a3);--accent-soft:rgba(var(--glow),.14);--border-subtle:var(--line);--border-strong:var(--line2);--text-primary:var(--text);--text-secondary:var(--muted)}
+html{scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--a1)!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+::selection{background:var(--a2);color:#000}
+.tw-wrap{position:fixed;left:14px;bottom:14px;z-index:9999;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.tw-wrap .tw-fab{width:46px;height:46px;border-radius:50%!important;padding:0!important;font-size:20px;background:var(--card2)!important;border:1px solid var(--line2)!important;color:var(--a1)!important;box-shadow:var(--shadow)!important;cursor:pointer}
+.tw-panel{display:none;position:absolute;bottom:56px;left:0;background:var(--card2);border:1px solid var(--line2);border-radius:16px;padding:12px;gap:10px;box-shadow:var(--shadow)}
+.tw-panel.open{display:flex}
+.tw-wrap button.tw-sw{width:34px;height:34px;border-radius:50%!important;padding:0!important;border:2px solid transparent!important;box-shadow:none!important;cursor:pointer}
+.tw-wrap button.tw-sw.on{border-color:#fff!important}
+
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;background:var(--bg)!important;color:var(--text)!important;
+ background-image:radial-gradient(circle at 90% 0,rgba(var(--glow),.10),transparent 45%)!important;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
+header{position:sticky;top:0;z-index:50;background:rgba(11,9,8,.85)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)!important;padding:16px 24px!important}
+header h2{font-size:27px;letter-spacing:.07em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+button{font-family:inherit;background:var(--grad)!important;color:var(--btn)!important;border-radius:12px!important;padding:11px 18px!important;box-shadow:0 8px 18px rgba(var(--glow),.25),inset 0 1px 0 rgba(255,255,255,.3);transition:.2s;font-weight:800}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+main{padding:34px 22px 70px!important}
+.welcome h1{font-size:clamp(34px,5vw,50px);margin:0 0 6px!important}
+.welcome p{color:var(--muted)!important}
+.card{background:linear-gradient(160deg,var(--card2),var(--card))!important;border:1px solid var(--line)!important;border-radius:var(--r)!important;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);transition:.25s}
+.stats .card{position:relative;overflow:hidden}
+.stats .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+.stats .card:nth-child(2)::before{background:linear-gradient(#34d399,#0d9488)}
+.stats .card:nth-child(3)::before{background:linear-gradient(#60a5fa,#2563eb)}
+.stats .card:nth-child(4)::before{background:linear-gradient(#f472b6,#be185d)}
+.stats .card:hover{border-color:var(--line2)!important;transform:translateY(-3px)}
+.card p{color:var(--muted)!important;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.card h2{font-size:44px!important;color:var(--a1)!important;margin:8px 0 0!important}
+.directory>h2{font-size:32px;margin:0 0 6px}
+input,select,textarea{font-family:inherit;background:var(--bg)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important;color:#fff!important;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--a1)!important;box-shadow:0 0 0 3px rgba(var(--glow),.22);outline:none!important}
+label{color:var(--muted)}
+.table-wrap{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--r)!important;box-shadow:var(--shadow)}
+th{background:var(--card2)!important;color:var(--a1)!important;font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+td{color:#eadfd0!important}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--glow),.07)}
+tbody tr:last-child td{border-bottom:0!important}
+th,td{border-bottom:1px solid rgba(255,255,255,.07)!important}
+#message{color:var(--a1)!important}
+@media(max-width:600px){header{padding:14px 16px!important}header h2{font-size:21px}.card h2{font-size:34px!important}}
+
+main{max-width:1240px!important}
+#couponManagement,.directory{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);margin-top:26px}
+#couponManagement p{color:var(--muted)!important}
+#couponCreator{background:var(--bg)!important;border:1px solid var(--line2)!important}
+#couponCreator label{display:block;margin:14px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--a1)}
+#couponCreator input,#couponCreator select{width:100%}
+#couponList>div{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:16px!important;margin:10px 0!important}
+#couponScanner{margin-top:26px}
+#reader{border-radius:16px;overflow:hidden;border:1px solid var(--line2)!important}
+#couponList button,td button{padding:8px 14px!important;font-size:13px}
+button#logoutBtn{background:transparent!important;color:var(--a1)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+
+.sa-logo{display:block;filter:drop-shadow(0 4px 14px rgba(var(--glow),.45))}
+.site-header>.sa-logo{position:relative;z-index:2;flex:none}
+.brand h1{display:flex;align-items:center;justify-content:center;gap:0}
+.brand h1 .sa-logo{display:none}
+.hero-scene{position:absolute!important;left:0;right:0;bottom:0;height:250px;z-index:0!important;opacity:.95;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 0,#000 38%,#000 85%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 38%,#000 85%,transparent 100%)}
+.hero-scene svg{width:100%;height:100%;display:block}
+.hs-smoke ellipse{opacity:0}
+.hs-smoke .s2{animation-delay:1.8s}.hs-smoke .s3{animation-delay:3.4s}.hs-smoke .s4{animation-delay:5s}
+@keyframes hsRise{0%{opacity:0;transform:translateY(60px) scale(.7)}25%{opacity:.18}100%{opacity:0;transform:translateY(-120px) scale(1.5)}}
+.hs-spark circle{opacity:0;animation:hsSpark 3s ease-out infinite}
+.hs-spark .p2{animation-delay:.8s}.hs-spark .p3{animation-delay:1.6s}.hs-spark .p4{animation-delay:2.2s}
+@keyframes hsSpark{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-110px) translateX(18px)}}
+.hs-smoke ellipse,.hs-spark circle{transform-box:fill-box;transform-origin:center}
+footer .sa-logo{margin:0 auto 10px}
+.brand-lockup{display:flex!important;align-items:center;gap:10px}
+.brand-lockup .sa-logo{flex:none}
+@media(max-width:650px){.hero{padding-bottom:230px!important;min-height:620px!important}.hero-scene{height:230px}.site-header>.sa-logo{width:38px;height:38px}}
+
+.hero-photo{position:absolute;inset:0;background:url(hero.jpg) center/cover no-repeat;opacity:.5;pointer-events:none;z-index:0}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,9,8,.55),rgba(11,9,8,.85))}
+.pl{opacity:0;animation:plRise 9s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.pl2{animation-delay:2.2s}.pl3{animation-delay:4.4s}.pl4{animation-delay:6.6s}
+@keyframes plRise{0%{opacity:0;transform:translateY(70px) scale(.7)}25%{opacity:.22}100%{opacity:0;transform:translateY(-110px) scale(1.4)}}
+.cl0{animation:cPulse 2.4s ease-in-out infinite}.cl1{animation:cPulse 3.1s ease-in-out infinite .6s}.cl2{animation:cPulse 2.8s ease-in-out infinite 1.2s}
+@keyframes cPulse{50%{opacity:.35}}
+.hero-scene svg g circle{opacity:0;animation:hsSpark 3s ease-out infinite;transform-box:fill-box}
+.hero-scene .p2{animation-delay:.8s}.hero-scene .p3{animation-delay:1.6s}.hero-scene .p4{animation-delay:2.2s}
+</style>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('sa-theme')||'gold')}catch(e){document.documentElement.setAttribute('data-theme','gold')}
+document.addEventListener('DOMContentLoaded',function(){var T={gold:'#d9a441',ember:'#f97316',emerald:'#34c98f',royal:'#a98bfa'};
+var w=document.createElement('div');w.className='tw-wrap';w.innerHTML='<div class="tw-panel"></div><button type="button" class="tw-fab" aria-label="Change colour theme" title="Colour theme">&#127912;</button>';
+var p=w.firstChild,cur=document.documentElement.getAttribute('data-theme');
+Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='tw-sw'+(k===cur?' on':'');b.title=k;b.style.setProperty('background',T[k],'important');
+b.onclick=function(){document.documentElement.setAttribute('data-theme',k);try{localStorage.setItem('sa-theme',k)}catch(e){}p.querySelectorAll('.tw-sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on')};p.appendChild(b)});
+w.querySelector('.tw-fab').onclick=function(){p.classList.toggle('open')};document.body.appendChild(w)});</script>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="saG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".5" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient>
+<symbol id="sa-logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29.5" fill="#0b0908" stroke="url(#saG)" stroke-width="2.5"/>
+<circle cx="32" cy="32" r="25.500" fill="none" stroke="url(#saG)" stroke-width=".7" opacity=".55"/>
+<g fill="none" stroke="#efe4d4" stroke-linecap="round" stroke-width="2"><path d="M31 6.500c6 3 .5 6.500 3.500 10" opacity=".9"/><path d="M38 9c4 3-1 5 1.500 8.500" opacity=".55" stroke-width="1.500"/><path d="M25 10c-4 3 1 5-1.500 8" opacity=".5" stroke-width="1.500"/></g>
+<path d="M32 19c3 6 11 9 11 20 0 8-5 13-11 13s-11-5-11-13c0-5 3-8 5-12 1 3 2.500 5 4.500 5-1-5-.5-9 2.500-13z" fill="url(#saG)"/>
+<path d="M32 31c2 4 6 6 6 12 0 4.500-2.500 7-6 7s-6-2.500-6-7c0-3 1.500-5 2.500-7 .8 1.800 1.800 2.800 3 2.800-.6-3-.2-5.500.5-7.800z" fill="#0b0908" opacity=".88"/>
+<path d="M32 40c1.500 2.500 3.500 3.500 3.500 6.500 0 2.200-1.500 3.700-3.500 3.700s-3.500-1.500-3.500-3.700c0-1.800 1-2.800 1.700-4.200.4 1 1 1.500 1.800 1.500z" fill="url(#saG)"/>
+<line x1="9" y1="47.500" x2="55" y2="31" stroke="url(#saG)" stroke-width="2" stroke-linecap="round"/>
+<g stroke="#f6d98f" stroke-width=".7"><rect x="14.500" y="40" width="9" height="8" rx="2.200" fill="#8a3f1e" transform="rotate(-19.700 19 44)"/><rect x="27.500" y="35.500" width="9" height="8" rx="2.200" fill="#c0622e" transform="rotate(-19.700 32 39.500)"/><rect x="40.500" y="30.500" width="9" height="8" rx="2.200" fill="#7a3418" transform="rotate(-19.700 45 34.500)"/></g></symbol></defs></svg>
+
+
+<header>
+  <h2 style="display:flex;align-items:center;gap:10px"><svg class="sa-logo" width="38" height="38" role="img" aria-label="Smokey Adda logo"><use href="#sa-logo"/></svg>SMOKEY ADDA</h2>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<main>
+  
+  <section class="directory" id="couponManagement">
+    <h2>🎟️ Coupon Management</h2>
+    <p style="color:#aaa">
+      Create and manage Smokey Adda customer coupons.
+    </p>
+
+    <button id="showCouponCreator">
+      + Create New Coupon
+    </button>
+
+    <div id="couponCreator" class="card"
+         style="display:none;margin-top:20px">
+
+      <h3>Create Coupon</h3>
+
+      <label>Coupon Title</label>
+      <input id="couponTitle" placeholder="Weekend BBQ Special">
+
+      <label>Coupon Description</label>
+      <input id="couponDescription"
+             placeholder="Enjoy a delicious BBQ treat!">
+
+      <label>Discount Type</label>
+      <select id="discountType">
+        <option value="percentage">Percentage OFF</option>
+        <option value="fixed">Fixed Amount OFF (₹)</option>
+      </select>
+
+      <label>Discount Value</label>
+      <input id="discountValue" type="number"
+             min="0.01" step="0.01" placeholder="20">
+
+<label>Who receives this coupon?</label>
+<select id="couponAudience">
+  <option value="all">All Existing Customers</option>
+  <option value="selected">Choose Customers Myself</option>
+</select>
+
+<div id="customerSelection" style="display:none;margin-top:15px">
+
+  <label>Search Customers</label>
+  <input
+    id="customerCouponSearch"
+    type="search"
+    placeholder="Search name, mobile or Member ID">
+
+  <div style="margin:10px 0">
+    <button type="button" id="selectAllCustomers">
+      Select All Results
+    </button>
+    <button type="button" id="clearCustomerSelection">
+      Clear Selection
+    </button>
+  </div>
+
+  <div id="couponCustomerList"
+       style="max-height:250px;overflow-y:auto">
+  </div>
+
+  <p id="selectedCustomerCount">0 customers selected</p>
+</div>
+      
+
+      <label>Validity (Days)</label>
+      <input id="couponExpiry" type="number"
+             min="1" value="15">
+
+      <label>Usage</label>
+      <select id="couponUsage">
+        <option value="once">One-time use</option>
+      </select>
+
+      <button id="publishCoupon" style="margin-top:15px">
+        Publish Coupon
+      </button>
+
+      <p id="couponMessage"></p>
+    </div>
+
+    <h3 style="margin-top:25px">All Coupons</h3>
+    <div id="couponList">
+      Loading coupons...
+    </div>
+    <!-- QR COUPON SCANNER -->
+
+<div class="directory" id="couponScanner">
+  <h2>📷 QR Coupon Scanner</h2>
+  <p style="color:#aaa">
+    Scan a customer's coupon to verify its validity.
+  </p>
+
+  <div class="card">
+
+  <button id="startScannerBtn" type="button">
+    📷 Start Camera Scanner
+  </button>
+
+  <button id="stopScannerBtn" type="button"
+          style="display:none">
+    Stop Scanner
+  </button>
+
+  <div id="qr-reader" style="margin-top:20px"></div>
+
+  <p id="scannerMessage">
+    Ready to scan a coupon QR code.
+  </p>
+
+  </div>
+</div>
+  </section>
+  
+
+  <div class="welcome">
+    <h1>Owner Dashboard</h1>
+    <p>Welcome to your BBQ Family Club management panel.</p>
+  </div>
+
+  <div class="stats">
+    <div class="card">
+      <p>Total Members</p>
+      <h2 id="totalMembers">0</h2>
+    </div>
+
+    <div class="card">
+      <p>Total Reward Points</p>
+      <h2 id="totalPoints">0</h2>
+    </div>
+  </div>
+
+  <section class="directory">
+    <h2>Customer Directory</h2>
+
+    <div class="toolbar">
+      <input id="searchBox"
+        type="search"
+        placeholder="Search name, mobile or Member ID">
+      <button id="refreshBtn">↻ Refresh</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Member Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Member ID</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody id="customerList">
+          <tr><td colspan="5">Loading members...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p id="message"></p>
+  </section>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://kwidxdtbxoftqvkqaawv.supabase.co";
+
+// Paste your existing Supabase PUBLISHABLE KEY here.
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5NsGx4Qen2KxufGtR3pR2g_gUTpsbfP";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let customers = [];
+  
+let selectedCouponCustomers = [];
+  document.getElementById("publishCoupon")
+  .addEventListener("click", async () => {
+
+    const message = document.getElementById("couponMessage");
+    const button = document.getElementById("publishCoupon");
+
+    const title = document.getElementById("couponTitle").value.trim();
+    const description = document.getElementById("couponDescription").value.trim();
+    const discountType = document.getElementById("discountType").value;
+    const discountValue = Number(document.getElementById("discountValue").value);
+    const audience = document.getElementById("couponAudience").value;
+    const expiryDays = Number(document.getElementById("couponExpiry").value);
+
+    if (!title || !discountValue || discountValue <= 0) {
+      message.textContent = "Please enter a valid title and discount.";
+      return;
+    }
+
+    if (discountType === "percentage" && discountValue > 100) {
+      message.textContent = "Percentage discount cannot exceed 100%.";
+      return;
+    }
+
+    if (!Number.isInteger(expiryDays) || expiryDays < 1 || expiryDays > 365) {
+      message.textContent = "Validity must be between 1 and 365 days.";
+      return;
+    }
+
+    if (audience === "selected" && selectedCouponCustomers.length === 0) {
+      message.textContent = "Please select at least one customer.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Publishing coupon...";
+
+    const { data, error } = await supabaseClient.rpc("publish_coupon", {
+      p_title: title,
+      p_description: description || null,
+      p_discount_type: discountType,
+      p_discount_value: discountValue,
+      p_audience: audience,
+      p_customer_ids: audience === "selected" ? selectedCouponCustomers : [],
+      p_expiry_days: expiryDays
+    });
+
+    button.disabled = false;
+
+    if (error) {
+      message.textContent = "Error: " + error.message;
+      return;
+    }
+
+    message.textContent = "Coupon published successfully! Coupon ID: " + data;
+  });
+
+const couponAudience = document.getElementById("couponAudience");
+const customerSelection = document.getElementById("customerSelection");
+
+couponAudience.addEventListener("change", () => {
+  customerSelection.style.display =
+    couponAudience.value === "selected" ? "block" : "none";
+
+  selectedCouponCustomers = [];
+  renderCouponCustomers(customers);
+});
+
+function renderCouponCustomers(items) {
+  const container = document.getElementById("couponCustomerList");
+  container.innerHTML = "";
+
+  items.forEach(customer => {
+    const label = document.createElement("label");
+    label.style.display = "block";
+    label.style.padding = "10px";
+    label.style.borderBottom = "1px solid #444";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.style.width = "auto";
+    checkbox.style.minWidth = "auto";
+    checkbox.checked = selectedCouponCustomers.includes(customer.id);
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        if (!selectedCouponCustomers.includes(customer.id)) {
+          selectedCouponCustomers.push(customer.id);
+        }
+      } else {
+        selectedCouponCustomers =
+          selectedCouponCustomers.filter(id => id !== customer.id);
+      }
+
+      updateSelectedCount();
+    });
+
+    label.appendChild(checkbox);
+    label.append(
+      document.createTextNode(
+        " " + customer.full_name + " — " +
+        customer.phone + " (" + customer.member_code + ")"
+      )
+    );
+
+    container.appendChild(label);
+  });
+
+  updateSelectedCount();
+}
+
+function updateSelectedCount() {
+  document.getElementById("selectedCustomerCount").textContent =
+    selectedCouponCustomers.length + " customers selected";
+}
+
+document.getElementById("customerCouponSearch")
+  .addEventListener("input", event => {
+    const q = event.target.value.toLowerCase();
+
+    const filtered = customers.filter(c =>
+      [c.full_name, c.phone, c.member_code, c.email]
+        .some(value => (value || "").toLowerCase().includes(q))
+    );
+
+    renderCouponCustomers(filtered);
+  });
+
+document.getElementById("selectAllCustomers")
+  .addEventListener("click", () => {
+    const q = document.getElementById("customerCouponSearch")
+      .value.toLowerCase();
+
+    const filtered = customers.filter(c =>
+      [c.full_name, c.phone, c.member_code, c.email]
+        .some(value => (value || "").toLowerCase().includes(q))
+    );
+
+    filtered.forEach(c => {
+      if (!selectedCouponCustomers.includes(c.id)) {
+        selectedCouponCustomers.push(c.id);
+      }
+    });
+
+    renderCouponCustomers(filtered);
+  });
+
+document.getElementById("clearCustomerSelection")
+  .addEventListener("click", () => {
+    selectedCouponCustomers = [];
+    renderCouponCustomers(customers);
+  });
+  
+  
+document.getElementById("showCouponCreator")
+  .addEventListener("click", () => {
+    const creator = document.getElementById("couponCreator");
+
+    creator.style.display =
+      creator.style.display === "none" ? "block" : "none";
+  });
+  async function loadCoupons() {
+  const container = document.getElementById("couponList");
+  container.textContent = "Loading coupons...";
+
+  // Get all coupons
+  const { data: coupons, error } = await supabaseClient
+    .from("coupons")
+    .select("id,title,description,discount_type,discount_value,expiry_days,is_active,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Could not load coupons: " + error.message;
+    return;
+  }
+
+  if (!coupons || coupons.length === 0) {
+    container.textContent = "No coupons created yet.";
+    return;
+  }
+
+  // Get customers assigned to coupons
+  const { data: assignments, error: assignmentError } =
+    await supabaseClient
+      .from("customer_coupons")
+      .select("coupon_id,status,expires_at,customers(full_name,phone,member_code)");
+
+  if (assignmentError) {
+    container.textContent =
+      "Coupons loaded, but customer details could not load: " +
+      assignmentError.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  coupons.forEach(coupon => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.marginTop = "15px";
+
+    const discount = coupon.discount_type === "percentage"
+      ? coupon.discount_value + "% OFF"
+      : "₹" + coupon.discount_value + " OFF";
+
+    const assigned = (assignments || []).filter(
+      item => Number(item.coupon_id) === Number(coupon.id)
+    );
+
+    const title = document.createElement("h3");
+    title.textContent = coupon.title;
+
+    const details = document.createElement("p");
+    details.style.color = "#aaa";
+    details.textContent =
+      "Coupon ID: " + coupon.id +
+      " • " + discount +
+      " • Validity: " + coupon.expiry_days + " days";
+
+    const description = document.createElement("p");
+    description.style.color = "#ccc";
+    description.textContent = coupon.description || "No description";
+
+    const status = document.createElement("p");
+    status.style.color = coupon.is_active ? "#65c985" : "#ff9b4a";
+    status.textContent = coupon.is_active ? "Active" : "Inactive";
+
+    const count = document.createElement("h4");
+    count.style.color = "#ff9b4a";
+    count.textContent = "Assigned to " + assigned.length + " customers";
+
+    const customerList = document.createElement("div");
+    customerList.style.marginTop = "10px";
+
+    if (assigned.length === 0) {
+      customerList.textContent = "No customers assigned.";
+      customerList.style.color = "#aaa";
+    } else {
+      assigned.forEach(item => {
+        const customer = document.createElement("p");
+        customer.style.color = "#ddd";
+        customer.style.borderBottom = "1px solid #383838";
+        customer.style.padding = "8px 0";
+
+        const name = item.customers?.full_name || "Unknown customer";
+        const phone = item.customers?.phone || "No mobile";
+        const member = item.customers?.member_code || "No Member ID";
+
+        customer.textContent =
+          "👤 " + name + " • " + phone +
+          " • " + member +
+          " • " + item.status;
+
+        customerList.appendChild(customer);
+      });
+    }
+
+    const availableCount = assigned.filter(c => c.status === "available").length;
+const redeemedCount = assigned.filter(c => c.status === "redeemed").length;
+const expiredCount = assigned.filter(c => c.status === "expired").length;
+
+const couponStats = document.createElement("p");
+couponStats.style.color = "#ff9b4a";
+couponStats.innerHTML =
+  "🟢 Available: " + availableCount +
+  " &nbsp; | &nbsp; 🔵 Redeemed: " + redeemedCount +
+  " &nbsp; | &nbsp; 🔴 Expired: " + expiredCount;
+
+card.append(
+  title,
+  details,
+  description,
+  status,
+  count,
+  couponStats,
+  customerList
+);
+
+    container.appendChild(card);
+  });
+}
+    
+
+async function initializeDashboard(){
+  const {data:{session},error:sessionError} =
+    await supabaseClient.auth.getSession();
+
+  if(sessionError || !session){
+    window.location.replace("./index.html");
+    return;
+  }
+
+  const {data:admin,error:adminError} = await supabaseClient
+    .from("admin_users")
+    .select("id")
+    .eq("id",session.user.id)
+    .maybeSingle();
+
+  if(adminError || !admin){
+    await supabaseClient.auth.signOut();
+    window.location.replace("./index.html");
+    return;
+  }
+
+  await loadCustomers();
+  await loadCoupons(); 
+}
+
+async function loadCustomers(){
+  const message = document.getElementById("message");
+  const list = document.getElementById("customerList");
+
+  message.textContent = "Loading customers...";
+
+  const {data,error} = await supabaseClient
+    .from("customers")
+    .select("id,full_name,phone,email,member_code,points,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  customers = data || [];
+  renderCouponCustomers(customers);
+
+  document.getElementById("totalMembers").textContent =
+    customers.length;
+
+  document.getElementById("totalPoints").textContent =
+    customers.reduce((sum,c) => sum + (Number(c.points)||0),0);
+
+  displayCustomers(customers);
+  message.textContent = "Customer data updated successfully.";
+}
+
+function displayCustomers(items){
+  const list = document.getElementById("customerList");
+  list.innerHTML = "";
+
+  if(!items.length){
+    list.innerHTML =
+      '<tr><td colspan="5">No members found.</td></tr>';
+    return;
+  }
+
+  items.forEach(c=>{
+    const row = document.createElement("tr");
+
+    [
+      c.full_name,
+      c.phone,
+      c.email || "Not provided",
+      c.member_code,
+      c.points ?? 0
+    ].forEach(value=>{
+      const cell = document.createElement("td");
+      cell.textContent = value ?? "";
+      row.appendChild(cell);
+    });
+
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("searchBox").addEventListener("input",e=>{
+  const q = e.target.value.toLowerCase();
+
+  displayCustomers(customers.filter(c=>
+    [c.full_name,c.phone,c.member_code,c.email]
+      .some(value=>(value||"").toLowerCase().includes(q))
+  ));
+});
+
+document.getElementById("refreshBtn").addEventListener(
+  "click",loadCustomers
+);
+
+document.getElementById("logoutBtn").addEventListener(
+  "click",async()=>{
+    const {error} = await supabaseClient.auth.signOut();
+
+    if(error){
+      document.getElementById("message").textContent=error.message;
+      return;
+    }
+
+    window.location.replace("./index.html");
+  }
+);
+// QR COUPON SCANNER
+
+let couponScanner = null;
+let scannerRunning = false;
+let redeemingCoupon = false;
+
+const startScannerBtn =
+  document.getElementById("startScannerBtn");
+
+const stopScannerBtn =
+  document.getElementById("stopScannerBtn");
+
+const scannerMessage =
+  document.getElementById("scannerMessage");
+
+startScannerBtn.addEventListener("click", async () => {
+
+  if (scannerRunning) return;
+
+  try {
+    scannerMessage.textContent = "Opening camera...";
+
+    const cameras = await Html5Qrcode.getCameras();
+
+    if (!cameras || cameras.length === 0) {
+      scannerMessage.textContent = "No camera found.";
+      return;
+    }
+
+    couponScanner = new Html5Qrcode("qr-reader");
+
+    await couponScanner.start(
+  { facingMode: "environment" },
+  {
+    fps: 10,
+    qrbox: { width: 250, height: 250 }
+  },
+      async (decodedText) => {
+
+        if (redeemingCoupon) return;
+
+        const token = decodedText.trim();
+
+        const uuidPattern =
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+        if (!uuidPattern.test(token)) {
+          scannerMessage.textContent =
+            "Invalid coupon QR code. Please scan a valid coupon.";
+          return;
+        }
+
+        redeemingCoupon = true;
+        scannerMessage.textContent = "Verifying coupon...";
+
+        try {
+          await couponScanner.stop();
+          scannerRunning = false;
+
+          startScannerBtn.style.display = "inline-block";
+          stopScannerBtn.style.display = "none";
+
+          const { data, error } = await supabaseClient.rpc(
+            "redeem_coupon",
+            { p_qr_token: token }
+          );
+
+          if (error) {
+            scannerMessage.textContent =
+              "Verification error: " + error.message;
+          } else if (data && data.success) {
+            scannerMessage.textContent =
+              "✅ " + data.message +
+              " Coupon: " + data.coupon +
+              " Customer: " + data.customer;
+          } else {
+            scannerMessage.textContent =
+              "❌ " + (data?.message || "Coupon verification failed.");
+          }
+
+          await loadCoupons();
+
+        } catch (err) {
+          scannerMessage.textContent =
+            "Error: " + err.message;
+        }
+
+        redeemingCoupon = false;
+      }
+    );
+
+    scannerRunning = true;
+    startScannerBtn.style.display = "none";
+    stopScannerBtn.style.display = "inline-block";
+    scannerMessage.textContent = "Camera is active. Scan a coupon QR code.";
+
+  } catch (err) {
+    scannerMessage.textContent =
+      "Camera error: " + err.message;
+  }
+});
+
+stopScannerBtn.addEventListener("click", async () => {
+
+  if (!couponScanner || !scannerRunning) return;
+
+  try {
+    await couponScanner.stop();
+    scannerRunning = false;
+
+    startScannerBtn.style.display = "inline-block";
+    stopScannerBtn.style.display = "none";
+
+    scannerMessage.textContent = "Scanner stopped.";
+
+  } catch (err) {
+    scannerMessage.textContent =
+      "Could not stop scanner: " + err.message;
+  }
+});
+initializeDashboard();
+</script>
+
+</body>
+</html>
+  
