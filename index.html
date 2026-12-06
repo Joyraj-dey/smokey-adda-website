@@ -1337,6 +1337,7 @@ customerLoginForm.addEventListener("submit", async function(event) {
 
     sessionStorage.setItem("customerName", data.customerName);
 sessionStorage.setItem("memberCode", data.memberCode || "Pending");
+    sessionStorage.setItem("customerLoginData", JSON.stringify(data));
 
 window.location.href = "./customer-dashboard.html";
   } catch (error) {
