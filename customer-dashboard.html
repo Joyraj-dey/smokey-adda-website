@@ -970,20 +970,35 @@
     const welcomeCouponToken = sessionStorage.getItem('welcomeCouponToken') || '';
     const welcomeCouponTitle = sessionStorage.getItem('welcomeCouponTitle') || 'WELCOME OFFER';
     const welcomeCouponDiscount = Number(sessionStorage.getItem('welcomeCouponDiscount') || 50);
+    const loginData = JSON.parse(
+  sessionStorage.getItem('customerLoginData') || 'null'
+);
+
+const serverCoupons = Array.isArray(loginData?.coupons)
+  ? loginData.coupons.map(coupon => ({
+      title: coupon.title,
+      description: coupon.description,
+      discount_value: coupon.discountValue,
+      status: coupon.status,
+      qr_token: coupon.qrToken
+    }))
+  : [];
 
     const state = {
-      name: customerName,
-      memberId: memberCode,
-      memberSince: 'New Member',
-      points: 0,
-      goalPoints: 500,
-      coupons: welcomeCouponToken ? [{
-        title: welcomeCouponTitle,
-        description: 'Welcome to Smokey Adda! Happy BBQ!',
-        discount_value: welcomeCouponDiscount,
-        status: 'Available',
-        qr_token: welcomeCouponToken
-      }] : [],
+      name: loginData?.customerName || customerName,
+memberId: loginData?.memberCode || memberCode,
+memberSince: 'New Member',
+points: loginData?.points ?? 0,
+goalPoints: 500,
+      coupons: loginData
+  ? serverCoupons
+  : (welcomeCouponToken ? [{
+      title: welcomeCouponTitle,
+      description: 'Welcome to Smokey Adda! Happy BBQ!',
+      discount_value: welcomeCouponDiscount,
+      status: 'Available',
+      qr_token: welcomeCouponToken
+    }] : []),
       birthday: ''
     };
 
